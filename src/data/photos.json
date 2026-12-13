@@ -1,0 +1,2452 @@
+{
+ "001-bevon-jacobs": {
+  "done": true,
+  "name": "Bevon Jacobs",
+  "verified": true,
+  "reason": null,
+  "wikipedia": "https://en.wikipedia.org/wiki/Bevon_Jacobs",
+  "wikidata": "https://www.wikidata.org/wiki/Q124079798",
+  "identity": "Wikidata DOB == PDF DOB",
+  "file": "/images/players/001-bevon-jacobs.jpg",
+  "commonsFile": "Bevon_Jacobs.jpg",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:Bevon_Jacobs.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "JaumeBG",
+  "transparent": false
+ },
+ "002-daryl-mitchell": {
+  "done": true,
+  "name": "Daryl Mitchell",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "003-jake-fraser-mcgurk": {
+  "done": true,
+  "name": "Jake Fraser-McGurk",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "004-karun-nair": {
+  "done": true,
+  "name": "Karun Nair",
+  "verified": true,
+  "reason": null,
+  "wikipedia": "https://en.wikipedia.org/wiki/Karun_Nair",
+  "wikidata": "https://www.wikidata.org/wiki/Q6373656",
+  "identity": "Wikidata DOB == PDF DOB",
+  "file": "/images/players/004-karun-nair.jpg",
+  "commonsFile": "Karun nair With Rashid Zirak.jpg",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:Karun_nair_With_Rashid_Zirak.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "User:Vishu@2008",
+  "transparent": false
+ },
+ "005-pathum-nissanka": {
+  "done": true,
+  "name": "Pathum Nissanka",
+  "verified": true,
+  "reason": null,
+  "source": "owner-supplied",
+  "identity": "Supplied by the site owner: cropped from a Delhi Capitals squad screenshot, card labelled \"Pathum Nissanka\"; Wikidata DOB == PDF DOB (https://www.wikidata.org/wiki/Q29210519)",
+  "file": "/images/players/005-pathum-nissanka.webp",
+  "transparent": false,
+  "wikipedia": "https://en.wikipedia.org/wiki/Pathum_Nissanka",
+  "wikidata": "https://www.wikidata.org/wiki/Q29210519"
+ },
+ "006-shimron-hetmyer": {
+  "done": true,
+  "name": "Shimron Hetmyer",
+  "verified": true,
+  "reason": null,
+  "wikipedia": "https://en.wikipedia.org/wiki/Shimron_Hetmyer",
+  "wikidata": "https://www.wikidata.org/wiki/Q20631208",
+  "identity": "Wikidata DOB == PDF DOB",
+  "file": "/images/players/006-shimron-hetmyer.jpg",
+  "commonsFile": "Shimron Hetmyer.jpg",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:Shimron_Hetmyer.jpg",
+  "license": "CC BY 3.0",
+  "author": "CRICKETNEXT",
+  "transparent": false
+ },
+ "007-sineth-jayawardena": {
+  "done": true,
+  "name": "Sineth Jayawardena",
+  "verified": false,
+  "reason": "identity verified but no free image on Wikimedia Commons",
+  "wikipedia": "https://en.wikipedia.org/wiki/Sineth_Jayawardena",
+  "wikidata": "https://www.wikidata.org/wiki/Q142005397",
+  "identity": "Wikidata DOB == PDF DOB"
+ },
+ "008-ben-stokes": {
+  "done": true,
+  "name": "Ben Stokes",
+  "verified": true,
+  "reason": null,
+  "wikipedia": "https://en.wikipedia.org/wiki/Ben_Stokes",
+  "wikidata": "https://www.wikidata.org/wiki/Q4886521",
+  "identity": "Wikidata DOB == PDF DOB",
+  "file": "/images/players/008-ben-stokes.jpg",
+  "commonsFile": "BEN STOKES (11704837023) (cropped).jpg",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:BEN_STOKES_(11704837023)_(cropped).jpg",
+  "license": "CC BY-SA 2.0",
+  "author": "NAPARAZZI",
+  "transparent": false
+ },
+ "009-deepak-hooda": {
+  "done": true,
+  "name": "Deepak Hooda",
+  "verified": false,
+  "reason": "identity verified but no free image on Wikimedia Commons",
+  "wikipedia": "https://en.wikipedia.org/wiki/Deepak_Hooda",
+  "wikidata": "https://www.wikidata.org/wiki/Q18637468",
+  "identity": "Wikidata DOB == PDF DOB"
+ },
+ "010-dian-forrester": {
+  "done": true,
+  "name": "Dian Forrester",
+  "verified": false,
+  "reason": "identity verified but no free image on Wikimedia Commons",
+  "wikipedia": "https://en.wikipedia.org/wiki/Dian_Forrester",
+  "wikidata": "https://www.wikidata.org/wiki/Q137584320",
+  "identity": "Wikidata DOB == PDF DOB"
+ },
+ "011-duan-jansen": {
+  "done": true,
+  "name": "Duan Jansen",
+  "verified": false,
+  "reason": "identity verified but no free image on Wikimedia Commons",
+  "wikipedia": "https://en.wikipedia.org/wiki/Duan_Jansen",
+  "wikidata": "https://www.wikidata.org/wiki/Q60582049",
+  "identity": "Wikidata DOB == PDF DOB"
+ },
+ "012-nathan-smith": {
+  "done": true,
+  "name": "Nathan Smith",
+  "verified": true,
+  "reason": null,
+  "wikipedia": "https://en.wikipedia.org/wiki/Nathan_Smith_%28New_Zealand_cricketer%29",
+  "wikidata": "https://www.wikidata.org/wiki/Q24005445",
+  "identity": "Wikidata DOB == PDF DOB",
+  "file": "/images/players/012-nathan-smith.jpg",
+  "commonsFile": "Nathan Smith (New Zealand).jpg",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:Nathan_Smith_(New_Zealand).jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "JaumeBG",
+  "transparent": false
+ },
+ "013-rachin-ravindra": {
+  "done": true,
+  "name": "Rachin Ravindra",
+  "verified": true,
+  "reason": null,
+  "wikipedia": "https://en.wikipedia.org/wiki/Rachin_Ravindra",
+  "wikidata": "https://www.wikidata.org/wiki/Q58008279",
+  "identity": "Wikidata DOB == PDF DOB",
+  "file": "/images/players/013-rachin-ravindra.jpg",
+  "commonsFile": "Rachin Ravindra.jpg",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:Rachin_Ravindra.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "JaumeBG",
+  "transparent": false
+ },
+ "014-shamar-springer": {
+  "done": true,
+  "name": "Shamar Springer",
+  "verified": false,
+  "reason": "identity verified but no free image on Wikimedia Commons",
+  "wikipedia": "https://en.wikipedia.org/wiki/Shamar_Springer",
+  "wikidata": "https://www.wikidata.org/wiki/Q23761564",
+  "identity": "Wikidata DOB == PDF DOB"
+ },
+ "015-wanindu-hasaranga": {
+  "done": true,
+  "name": "Wanindu Hasaranga",
+  "verified": true,
+  "reason": null,
+  "wikipedia": "https://en.wikipedia.org/wiki/Wanindu_Hasaranga",
+  "wikidata": "https://www.wikidata.org/wiki/Q22004824",
+  "identity": "Wikidata DOB == PDF DOB",
+  "file": "/images/players/015-wanindu-hasaranga.jpg",
+  "commonsFile": "Waniya.jpg",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:Waniya.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "04 ATM 04",
+  "transparent": false
+ },
+ "016-connor-esterhuizen": {
+  "done": true,
+  "name": "Connor Esterhuizen",
+  "verified": true,
+  "reason": null,
+  "source": "owner-supplied",
+  "identity": "Supplied by the site owner: cropped from a Gujarat Titans squad screenshot, card labelled \"Connor Esterhuizen\"; Wikidata DOB == PDF DOB (https://www.wikidata.org/wiki/Q125395939)",
+  "file": "/images/players/016-connor-esterhuizen.webp",
+  "transparent": false,
+  "wikipedia": "https://en.wikipedia.org/wiki/Connor_Esterhuizen",
+  "wikidata": "https://www.wikidata.org/wiki/Q125395939"
+ },
+ "017-kusal-mendis": {
+  "done": true,
+  "name": "Kusal Mendis",
+  "verified": false,
+  "reason": "identity verified but no free image on Wikimedia Commons",
+  "wikipedia": "https://en.wikipedia.org/wiki/Kusal_Mendis",
+  "wikidata": "https://www.wikidata.org/wiki/Q20745045",
+  "identity": "Wikidata DOB == PDF DOB"
+ },
+ "018-rahul-tripathi": {
+  "done": true,
+  "name": "Rahul Tripathi",
+  "verified": true,
+  "reason": null,
+  "source": "owner-supplied",
+  "identity": "Supplied by the site owner: cropped from a Kolkata Knight Riders squad screenshot, card labelled \"Rahul Tripathi\"; Wikidata DOB == PDF DOB (https://www.wikidata.org/wiki/Q21623163)",
+  "file": "/images/players/018-rahul-tripathi.webp",
+  "transparent": false,
+  "wikipedia": "https://en.wikipedia.org/wiki/Rahul_Tripathi",
+  "wikidata": "https://www.wikidata.org/wiki/Q21623163"
+ },
+ "019-shai-hope": {
+  "done": true,
+  "name": "Shai Hope",
+  "verified": true,
+  "reason": null,
+  "wikipedia": "https://en.wikipedia.org/wiki/Shai_Hope",
+  "wikidata": "https://www.wikidata.org/wiki/Q19787242",
+  "identity": "Wikidata DOB == PDF DOB",
+  "file": "/images/players/019-shai-hope.jpg",
+  "commonsFile": "Shai Hope.jpg",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:Shai_Hope.jpg",
+  "license": "CC BY 3.0",
+  "author": "CRICKETNEXT",
+  "transparent": false
+ },
+ "020-akash-deep": {
+  "done": true,
+  "name": "Akash Deep",
+  "verified": true,
+  "reason": null,
+  "wikipedia": "https://en.wikipedia.org/wiki/Akash_Deep",
+  "wikidata": "https://www.wikidata.org/wiki/Q62004095",
+  "identity": "Wikidata DOB == PDF DOB",
+  "file": "/images/players/020-akash-deep.jpg",
+  "commonsFile": "Akash Deep.jpg",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:Akash_Deep.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "JaumeBG",
+  "transparent": false
+ },
+ "021-anrich-nortje": {
+  "done": true,
+  "name": "Anrich Nortje",
+  "verified": true,
+  "reason": null,
+  "source": "owner-supplied",
+  "identity": "Supplied by the site owner: cropped from a Lucknow Super Giants squad screenshot, card labelled \"Anrich Nortje\"; Wikidata DOB == PDF DOB (https://www.wikidata.org/wiki/Q27049102)",
+  "file": "/images/players/021-anrich-nortje.webp",
+  "transparent": false,
+  "wikipedia": "https://en.wikipedia.org/wiki/Anrich_Nortje",
+  "wikidata": "https://www.wikidata.org/wiki/Q27049102"
+ },
+ "022-avesh-khan": {
+  "done": true,
+  "name": "Avesh Khan",
+  "verified": true,
+  "reason": null,
+  "source": "owner-supplied",
+  "identity": "Supplied by the site owner: cropped from a Lucknow Super Giants squad screenshot, card labelled \"Avesh Khan\"; Wikidata DOB == PDF DOB (https://www.wikidata.org/wiki/Q20744906)",
+  "file": "/images/players/022-avesh-khan.webp",
+  "transparent": false,
+  "wikipedia": "https://en.wikipedia.org/wiki/Avesh_Khan",
+  "wikidata": "https://www.wikidata.org/wiki/Q20744906"
+ },
+ "023-deepak-chahar": {
+  "done": true,
+  "name": "Deepak Chahar",
+  "verified": true,
+  "reason": null,
+  "source": "owner-supplied",
+  "identity": "Supplied by the site owner: cropped from a Mumbai Indians squad screenshot, card labelled \"Deepak Chahar\"",
+  "file": "/images/players/023-deepak-chahar.webp",
+  "transparent": false
+ },
+ "024-jaydev-unadkat": {
+  "done": true,
+  "name": "Jaydev Unadkat",
+  "verified": true,
+  "reason": null,
+  "source": "owner-supplied",
+  "identity": "Supplied by the site owner: cropped from a Sunrisers Hyderabad squad screenshot, card labelled \"Jaydev Unadkat\"",
+  "file": "/images/players/024-jaydev-unadkat.webp",
+  "transparent": false
+ },
+ "025-matheesha-pathirana": {
+  "done": true,
+  "name": "Matheesha Pathirana",
+  "verified": true,
+  "reason": null,
+  "source": "owner-supplied",
+  "identity": "Supplied by the site owner: cropped from a Kolkata Knight Riders squad screenshot, card labelled \"Matheesha Pathirana\"; Wikidata DOB == PDF DOB (https://www.wikidata.org/wiki/Q108196357)",
+  "file": "/images/players/025-matheesha-pathirana.webp",
+  "transparent": false,
+  "wikipedia": "https://en.wikipedia.org/wiki/Matheesha_Pathirana",
+  "wikidata": "https://www.wikidata.org/wiki/Q108196357"
+ },
+ "026-trent-boult": {
+  "done": true,
+  "name": "Trent Boult",
+  "verified": true,
+  "reason": null,
+  "wikipedia": "https://en.wikipedia.org/wiki/Trent_Boult",
+  "wikidata": "https://www.wikidata.org/wiki/Q12053380",
+  "identity": "Wikidata DOB == PDF DOB",
+  "file": "/images/players/026-trent-boult.jpg",
+  "commonsFile": "Trent Boult.jpg",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:Trent_Boult.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "YellowMonkey/Blnguyen",
+  "transparent": false
+ },
+ "027-tushar-deshpande": {
+  "done": true,
+  "name": "Tushar Deshpande",
+  "verified": true,
+  "reason": null,
+  "wikipedia": "https://en.wikipedia.org/wiki/Tushar_Deshpande",
+  "wikidata": "https://www.wikidata.org/wiki/Q27448027",
+  "identity": "Wikidata DOB == PDF DOB",
+  "file": "/images/players/027-tushar-deshpande.jpg",
+  "commonsFile": "Tushar Deshpande.jpg",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:Tushar_Deshpande.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "Dee03",
+  "transparent": false
+ },
+ "028-allah-mohammad-ghazanfar": {
+  "done": true,
+  "name": "Allah Mohammad Ghazanfar",
+  "verified": true,
+  "reason": null,
+  "source": "owner-supplied",
+  "identity": "Supplied by the site owner: cropped from a Mumbai Indians squad screenshot, card labelled \"AM Ghazanfar\"",
+  "file": "/images/players/028-allah-mohammad-ghazanfar.webp",
+  "transparent": false
+ },
+ "029-arab-gul": {
+  "done": true,
+  "name": "Arab Gul",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "030-maheesh-theekshana": {
+  "done": true,
+  "name": "Maheesh Theekshana",
+  "verified": false,
+  "reason": "identity verified but no free image on Wikimedia Commons",
+  "wikipedia": "https://en.wikipedia.org/wiki/Maheesh_Theekshana",
+  "wikidata": "https://www.wikidata.org/wiki/Q59656519",
+  "identity": "Wikidata DOB == PDF DOB"
+ },
+ "031-mujeeb-ur-rahman": {
+  "done": true,
+  "name": "Mujeeb Ur Rahman",
+  "verified": true,
+  "reason": null,
+  "wikipedia": "https://en.wikipedia.org/wiki/Mujeeb_Ur_Rahman",
+  "wikidata": "https://www.wikidata.org/wiki/Q35780586",
+  "identity": "Wikidata DOB == PDF DOB",
+  "file": "/images/players/031-mujeeb-ur-rahman.jpg",
+  "commonsFile": "Mujeeb Ur Rahman celebrating.jpg",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:Mujeeb_Ur_Rahman_celebrating.jpg",
+  "license": "CC BY 3.0",
+  "author": "Afghanistan Cricket Board",
+  "transparent": false
+ },
+ "032-himmat-singh": {
+  "done": true,
+  "name": "Himmat Singh",
+  "verified": true,
+  "reason": null,
+  "source": "owner-supplied",
+  "identity": "Supplied by the site owner: cropped from a Lucknow Super Giants squad screenshot, card labelled \"Himmat Singh\"; Wikidata DOB == PDF DOB (https://www.wikidata.org/wiki/Q21066639)",
+  "file": "/images/players/032-himmat-singh.webp",
+  "transparent": false,
+  "wikipedia": "https://en.wikipedia.org/wiki/Himmat_Singh_%28cricketer%29",
+  "wikidata": "https://www.wikidata.org/wiki/Q21066639"
+ },
+ "033-mahipal-lomror": {
+  "done": true,
+  "name": "Mahipal Lomror",
+  "verified": false,
+  "reason": "identity verified but no free image on Wikimedia Commons",
+  "wikipedia": "https://en.wikipedia.org/wiki/Mahipal_Lomror",
+  "wikidata": "https://www.wikidata.org/wiki/Q27656620",
+  "identity": "Wikidata DOB == PDF DOB"
+ },
+ "034-nitish-rana": {
+  "done": true,
+  "name": "Nitish Rana",
+  "verified": true,
+  "reason": null,
+  "source": "owner-supplied",
+  "identity": "Supplied by the site owner: cropped from a Delhi Capitals squad screenshot, card labelled \"Nitish Rana\"; Wikidata DOB == PDF DOB (https://www.wikidata.org/wiki/Q20745110)",
+  "file": "/images/players/034-nitish-rana.webp",
+  "transparent": false,
+  "wikipedia": "https://en.wikipedia.org/wiki/Nitish_Rana",
+  "wikidata": "https://www.wikidata.org/wiki/Q20745110"
+ },
+ "035-pukhraj-mann": {
+  "done": true,
+  "name": "Pukhraj Mann",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "036-sahil-parakh": {
+  "done": true,
+  "name": "Sahil Parakh",
+  "verified": true,
+  "reason": null,
+  "source": "owner-supplied",
+  "identity": "Supplied by the site owner: cropped from a Delhi Capitals squad screenshot, card labelled \"Sahil Parakh\"",
+  "file": "/images/players/036-sahil-parakh.webp",
+  "transparent": false
+ },
+ "037-shahrukh-khan": {
+  "done": true,
+  "name": "Shahrukh Khan",
+  "verified": true,
+  "reason": null,
+  "wikipedia": "https://en.wikipedia.org/wiki/Shahrukh_Khan_%28cricketer%29",
+  "wikidata": "https://www.wikidata.org/wiki/Q60735705",
+  "identity": "Wikidata DOB == PDF DOB",
+  "file": "/images/players/037-shahrukh-khan.jpg",
+  "commonsFile": "Shahrukh Khan.jpg",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:Shahrukh_Khan.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "Dee03",
+  "transparent": false
+ },
+ "038-uday-saharan": {
+  "done": true,
+  "name": "Uday Saharan",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "039-yash-dhull": {
+  "done": true,
+  "name": "Yash Dhull",
+  "verified": false,
+  "reason": "identity verified but no free image on Wikimedia Commons",
+  "wikipedia": "https://en.wikipedia.org/wiki/Yash_Dhull",
+  "wikidata": "https://www.wikidata.org/wiki/Q110944806",
+  "identity": "Wikidata DOB == PDF DOB"
+ },
+ "040-khilan-patel": {
+  "done": true,
+  "name": "Khilan Patel",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "041-krish-bhagat": {
+  "done": true,
+  "name": "Krish Bhagat",
+  "verified": true,
+  "reason": null,
+  "source": "owner-supplied",
+  "identity": "Supplied by the site owner: cropped from a Mumbai Indians squad screenshot, card labelled \"Krish Bhagat\"",
+  "file": "/images/players/041-krish-bhagat.webp",
+  "transparent": false
+ },
+ "042-m-hemanth-reddy": {
+  "done": true,
+  "name": "M Hemanth Reddy",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "043-manvanth-kumar": {
+  "done": true,
+  "name": "Manvanth Kumar",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "044-nehal-wadhera": {
+  "done": true,
+  "name": "Nehal Wadhera",
+  "verified": true,
+  "reason": null,
+  "source": "owner-supplied",
+  "identity": "Supplied by the site owner: cropped from a Punjab Kings squad screenshot, card labelled \"Nehal Wadhera\"; Wikidata DOB == PDF DOB (https://www.wikidata.org/wiki/Q117399720)",
+  "file": "/images/players/044-nehal-wadhera.webp",
+  "transparent": false,
+  "wikipedia": "https://en.wikipedia.org/wiki/Nehal_Wadhera",
+  "wikidata": "https://www.wikidata.org/wiki/Q117399720"
+ },
+ "045-prashant-veer": {
+  "done": true,
+  "name": "Prashant Veer",
+  "verified": false,
+  "reason": "identity verified but no free image on Wikimedia Commons",
+  "wikipedia": "https://en.wikipedia.org/wiki/Prashant_Veer",
+  "wikidata": "https://www.wikidata.org/wiki/Q137539461",
+  "identity": "Wikidata DOB == PDF DOB"
+ },
+ "046-sukhdeep-singh-bajwa": {
+  "done": true,
+  "name": "Sukhdeep Singh Bajwa",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "047-vikalp-tiwari": {
+  "done": true,
+  "name": "Vikalp Tiwari",
+  "verified": false,
+  "reason": "identity verified but no free image on Wikimedia Commons",
+  "wikipedia": "https://en.wikipedia.org/wiki/Vikalp_Tiwari",
+  "wikidata": "https://www.wikidata.org/wiki/Q142174441",
+  "identity": "Wikidata DOB == PDF DOB"
+ },
+ "048-abishek-porel": {
+  "done": true,
+  "name": "Abishek Porel",
+  "verified": false,
+  "reason": "identity verified but no free image on Wikimedia Commons",
+  "wikipedia": "https://en.wikipedia.org/wiki/Abishek_Porel",
+  "wikidata": "https://www.wikidata.org/wiki/Q123570905",
+  "identity": "Wikidata DOB == PDF DOB"
+ },
+ "049-bipin-saurabh": {
+  "done": true,
+  "name": "Bipin Saurabh",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "050-mohammed-azharuddeen": {
+  "done": true,
+  "name": "Mohammed Azharuddeen",
+  "verified": false,
+  "reason": "identity verified but no free image on Wikimedia Commons",
+  "wikipedia": "https://en.wikipedia.org/wiki/Mohammed_Azharuddeen",
+  "wikidata": "https://www.wikidata.org/wiki/Q22003244",
+  "identity": "Wikidata DOB == PDF DOB"
+ },
+ "051-ravi-singh": {
+  "done": true,
+  "name": "Ravi Singh",
+  "verified": true,
+  "reason": null,
+  "source": "owner-supplied",
+  "identity": "Supplied by the site owner: cropped from a Rajasthan Royals squad screenshot, card labelled \"Ravi Singh\"",
+  "file": "/images/players/051-ravi-singh.webp",
+  "transparent": false
+ },
+ "052-sdnv-prasad": {
+  "done": true,
+  "name": "SDNV Prasad",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "053-siddharth-joon": {
+  "done": true,
+  "name": "Siddharth Joon",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "054-tejasvi-dahiya": {
+  "done": true,
+  "name": "Tejasvi Dahiya",
+  "verified": true,
+  "reason": null,
+  "source": "owner-supplied",
+  "identity": "Supplied by the site owner: cropped from a Kolkata Knight Riders squad screenshot, card labelled \"Tejasvi Dahiya\"",
+  "file": "/images/players/054-tejasvi-dahiya.webp",
+  "transparent": false
+ },
+ "055-yash-dalal": {
+  "done": true,
+  "name": "Yash Dalal",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "056-abhilash-shetty": {
+  "done": true,
+  "name": "Abhilash Shetty",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "057-mohammed-izhar": {
+  "done": true,
+  "name": "Mohammed Izhar",
+  "verified": true,
+  "reason": null,
+  "source": "owner-supplied",
+  "identity": "Supplied by the site owner: cropped from a Mumbai Indians squad screenshot, card labelled \"Mohammed Izhar\"",
+  "file": "/images/players/057-mohammed-izhar.webp",
+  "transparent": false
+ },
+ "058-money-grewal": {
+  "done": true,
+  "name": "Money Grewal",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "059-naman-tiwari": {
+  "done": true,
+  "name": "Naman Tiwari",
+  "verified": true,
+  "reason": null,
+  "source": "owner-supplied",
+  "identity": "Supplied by the site owner: cropped from a Lucknow Super Giants squad screenshot, card labelled \"Naman Tiwari\"",
+  "file": "/images/players/059-naman-tiwari.webp",
+  "transparent": false
+ },
+ "060-onkar-tarmale": {
+  "done": true,
+  "name": "Onkar Tarmale",
+  "verified": true,
+  "reason": null,
+  "source": "owner-supplied",
+  "identity": "Supplied by the site owner: cropped from a Sunrisers Hyderabad squad screenshot, card labelled \"Onkar Tarmale\"",
+  "file": "/images/players/060-onkar-tarmale.webp",
+  "transparent": false
+ },
+ "061-pratyush-kumar": {
+  "done": true,
+  "name": "Pratyush Kumar",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "062-raj-limbani": {
+  "done": true,
+  "name": "Raj Limbani",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "063-satyanarayana-raju": {
+  "done": true,
+  "name": "Satyanarayana Raju",
+  "verified": false,
+  "reason": "identity verified but no free image on Wikimedia Commons",
+  "wikipedia": "https://en.wikipedia.org/wiki/Satyanarayana_Raju_%28cricketer%29",
+  "wikidata": "https://www.wikidata.org/wiki/Q133500683",
+  "identity": "Wikidata DOB == PDF DOB"
+ },
+ "064-badal-rawat": {
+  "done": true,
+  "name": "Badal Rawat",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "065-bailapudi-yeswanth": {
+  "done": true,
+  "name": "Bailapudi Yeswanth",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "066-gurdeep-singh-sodhi": {
+  "done": true,
+  "name": "Gurdeep Singh Sodhi",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "067-kartik-chadha": {
+  "done": true,
+  "name": "Kartik Chadha",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "068-kumar-kartikeya": {
+  "done": true,
+  "name": "Kumar Kartikeya",
+  "verified": false,
+  "reason": "identity verified but no free image on Wikimedia Commons",
+  "wikipedia": "https://en.wikipedia.org/wiki/Kumar_Kartikeya",
+  "wikidata": "https://www.wikidata.org/wiki/Q56809136",
+  "identity": "Wikidata DOB == PDF DOB"
+ },
+ "069-mayank-markande": {
+  "done": true,
+  "name": "Mayank Markande",
+  "verified": true,
+  "reason": null,
+  "source": "owner-supplied",
+  "identity": "Supplied by the site owner: cropped from a Mumbai Indians squad screenshot, card labelled \"Mayank Markande\"; Wikidata DOB == PDF DOB (https://www.wikidata.org/wiki/Q47490298)",
+  "file": "/images/players/069-mayank-markande.webp",
+  "transparent": false,
+  "wikipedia": "https://en.wikipedia.org/wiki/Mayank_Markande",
+  "wikidata": "https://www.wikidata.org/wiki/Q47490298"
+ },
+ "070-satvik-deswal": {
+  "done": true,
+  "name": "Satvik Deswal",
+  "verified": true,
+  "reason": null,
+  "source": "owner-supplied",
+  "identity": "Supplied by the site owner: cropped from a Royal Challengers Bengaluru squad screenshot, card labelled \"Satvik Deswal\"",
+  "file": "/images/players/070-satvik-deswal.webp",
+  "transparent": false
+ },
+ "071-shivam-shukla": {
+  "done": true,
+  "name": "Shivam Shukla",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "072-dan-lawrence": {
+  "done": true,
+  "name": "Dan Lawrence",
+  "verified": true,
+  "reason": null,
+  "wikipedia": "https://en.wikipedia.org/wiki/Dan_Lawrence",
+  "wikidata": "https://www.wikidata.org/wiki/Q19875023",
+  "identity": "Wikidata DOB == PDF DOB",
+  "file": "/images/players/072-dan-lawrence.jpg",
+  "commonsFile": "Daniel Lawrence.jpg",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:Daniel_Lawrence.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "Kroome111",
+  "transparent": false
+ },
+ "073-james-coles": {
+  "done": true,
+  "name": "James Coles",
+  "verified": true,
+  "reason": null,
+  "wikipedia": "https://en.wikipedia.org/wiki/James_Coles",
+  "wikidata": "https://www.wikidata.org/wiki/Q104833875",
+  "identity": "Wikidata DOB == PDF DOB",
+  "file": "/images/players/073-james-coles.jpg",
+  "commonsFile": "2 45 James Coles mugshot.jpg",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:2_45_James_Coles_mugshot.jpg",
+  "license": "Public domain",
+  "author": "Dave Morton",
+  "transparent": false
+ },
+ "074-keemo-paul": {
+  "done": true,
+  "name": "Keemo Paul",
+  "verified": false,
+  "reason": "identity verified but no free image on Wikimedia Commons",
+  "wikipedia": "https://en.wikipedia.org/wiki/Keemo_Paul",
+  "wikidata": "https://www.wikidata.org/wiki/Q22007353",
+  "identity": "Wikidata DOB == PDF DOB"
+ },
+ "075-michael-bracewell": {
+  "done": true,
+  "name": "Michael Bracewell",
+  "verified": false,
+  "reason": "identity verified but no free image on Wikimedia Commons",
+  "wikipedia": "https://en.wikipedia.org/wiki/Michael_Bracewell_%28cricketer%29",
+  "wikidata": "https://www.wikidata.org/wiki/Q21620929",
+  "identity": "Wikidata DOB == PDF DOB"
+ },
+ "076-nikhil-chaudhary": {
+  "done": true,
+  "name": "Nikhil Chaudhary",
+  "verified": false,
+  "reason": "identity verified but no free image on Wikimedia Commons",
+  "wikipedia": "https://en.wikipedia.org/wiki/Nikhil_Chaudhary_%28cricketer%29",
+  "wikidata": "https://www.wikidata.org/wiki/Q28549275",
+  "identity": "Wikidata DOB == PDF DOB"
+ },
+ "077-tom-curran": {
+  "done": true,
+  "name": "Tom Curran",
+  "verified": true,
+  "reason": null,
+  "wikipedia": "https://en.wikipedia.org/wiki/Tom_Curran_%28cricketer%29",
+  "wikidata": "https://www.wikidata.org/wiki/Q16228090",
+  "identity": "Wikidata DOB == PDF DOB",
+  "file": "/images/players/077-tom-curran.jpg",
+  "commonsFile": "Tom Curran cricketer.jpg",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:Tom_Curran_cricketer.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "Ytfc23",
+  "transparent": false
+ },
+ "078-wiaan-mulder": {
+  "done": true,
+  "name": "Wiaan Mulder",
+  "verified": true,
+  "reason": null,
+  "wikipedia": "https://en.wikipedia.org/wiki/Wiaan_Mulder",
+  "wikidata": "https://www.wikidata.org/wiki/Q27107148",
+  "identity": "Wikidata DOB == PDF DOB",
+  "file": "/images/players/078-wiaan-mulder.jpg",
+  "commonsFile": "RSA vs AUS Day 2-38.jpg",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:RSA_vs_AUS_Day_2-38.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "EGilham",
+  "transparent": false
+ },
+ "079-will-sutherland": {
+  "done": true,
+  "name": "Will Sutherland",
+  "verified": true,
+  "reason": null,
+  "wikipedia": "https://en.wikipedia.org/wiki/Will_Sutherland",
+  "wikidata": "https://www.wikidata.org/wiki/Q28167149",
+  "identity": "Wikidata DOB == PDF DOB",
+  "file": "/images/players/079-will-sutherland.png",
+  "commonsFile": "Will Sutherland 2023 BBL (cropped).png",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:Will_Sutherland_2023_BBL_(cropped).png",
+  "license": "CC BY-SA 4.0",
+  "author": "@evermorestation on Twitter",
+  "transparent": true
+ },
+ "080-kuldeep-sen": {
+  "done": true,
+  "name": "Kuldeep Sen",
+  "verified": true,
+  "reason": null,
+  "source": "owner-supplied",
+  "identity": "Supplied by the site owner: cropped from a Rajasthan Royals squad screenshot, card labelled \"Kuldeep Sen\"",
+  "file": "/images/players/080-kuldeep-sen.webp",
+  "transparent": false
+ },
+ "081-mahli-beardman": {
+  "done": true,
+  "name": "Mahli Beardman",
+  "verified": false,
+  "reason": "identity verified but no free image on Wikimedia Commons",
+  "wikipedia": "https://en.wikipedia.org/wiki/Mahli_Beardman",
+  "wikidata": "https://www.wikidata.org/wiki/Q124540932",
+  "identity": "Wikidata DOB == PDF DOB"
+ },
+ "082-riley-meredith": {
+  "done": true,
+  "name": "Riley Meredith",
+  "verified": false,
+  "reason": "identity verified but no free image on Wikimedia Commons",
+  "wikipedia": "https://en.wikipedia.org/wiki/Riley_Meredith",
+  "wikidata": "https://www.wikidata.org/wiki/Q28167145",
+  "identity": "Wikidata DOB == PDF DOB"
+ },
+ "083-shamar-joseph": {
+  "done": true,
+  "name": "Shamar Joseph",
+  "verified": false,
+  "reason": "identity verified but no free image on Wikimedia Commons",
+  "wikipedia": "https://en.wikipedia.org/wiki/Shamar_Joseph",
+  "wikidata": "https://www.wikidata.org/wiki/Q123668847",
+  "identity": "Wikidata DOB == PDF DOB"
+ },
+ "084-shivam-mavi": {
+  "done": true,
+  "name": "Shivam Mavi",
+  "verified": true,
+  "reason": null,
+  "source": "owner-supplied",
+  "identity": "Supplied by the site owner: cropped from a Sunrisers Hyderabad squad screenshot, card labelled \"Shivam Mavi\"; Wikidata DOB == PDF DOB (https://www.wikidata.org/wiki/Q47489065)",
+  "file": "/images/players/084-shivam-mavi.webp",
+  "transparent": false,
+  "wikipedia": "https://en.wikipedia.org/wiki/Shivam_Mavi",
+  "wikidata": "https://www.wikidata.org/wiki/Q47489065"
+ },
+ "085-sonny-baker": {
+  "done": true,
+  "name": "Sonny Baker",
+  "verified": true,
+  "reason": null,
+  "wikipedia": "https://en.wikipedia.org/wiki/Sonny_Baker",
+  "wikidata": "https://www.wikidata.org/wiki/Q107641119",
+  "identity": "Wikidata DOB == PDF DOB",
+  "file": "/images/players/085-sonny-baker.jpg",
+  "commonsFile": "3_34_Sonny_Baker_mugshot.jpg",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:3_34_Sonny_Baker_mugshot.jpg",
+  "license": "Public domain",
+  "author": "Dave Morton",
+  "transparent": false
+ },
+ "086-spencer-johnson": {
+  "done": true,
+  "name": "Spencer Johnson",
+  "verified": false,
+  "reason": "identity verified but no free image on Wikimedia Commons",
+  "wikipedia": "https://en.wikipedia.org/wiki/Spencer_Johnson_%28cricketer%29",
+  "wikidata": "https://www.wikidata.org/wiki/Q42289499",
+  "identity": "Wikidata DOB == PDF DOB"
+ },
+ "087-umran-malik": {
+  "done": true,
+  "name": "Umran Malik",
+  "verified": true,
+  "reason": null,
+  "wikipedia": "https://en.wikipedia.org/wiki/Umran_Malik",
+  "wikidata": "https://www.wikidata.org/wiki/Q104884154",
+  "identity": "Wikidata DOB == PDF DOB",
+  "file": "/images/players/087-umran-malik.jpg",
+  "commonsFile": "Umran Malik in GGM.jpg",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:Umran_Malik_in_GGM.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "Gorav Sharma",
+  "transparent": false
+ },
+ "088-aaryavir-sehwag": {
+  "done": true,
+  "name": "Aaryavir Sehwag",
+  "verified": false,
+  "reason": "identity verified but no free image on Wikimedia Commons",
+  "wikipedia": "https://en.wikipedia.org/wiki/Aaryavir_Sehwag",
+  "wikidata": "https://www.wikidata.org/wiki/Q142173048",
+  "identity": "Wikidata DOB == PDF DOB"
+ },
+ "089-abhinav-manohar": {
+  "done": true,
+  "name": "Abhinav Manohar",
+  "verified": false,
+  "reason": "identity verified but no free image on Wikimedia Commons",
+  "wikipedia": "https://en.wikipedia.org/wiki/Abhinav_Manohar",
+  "wikidata": "https://www.wikidata.org/wiki/Q109672394",
+  "identity": "Wikidata DOB == PDF DOB"
+ },
+ "090-ashwin-hebbar": {
+  "done": true,
+  "name": "Ashwin Hebbar",
+  "verified": false,
+  "reason": "identity verified but no free image on Wikimedia Commons",
+  "wikipedia": "https://en.wikipedia.org/wiki/Ashwin_Hebbar",
+  "wikidata": "https://www.wikidata.org/wiki/Q21621461",
+  "identity": "Wikidata DOB == PDF DOB"
+ },
+ "091-atharva-taide": {
+  "done": true,
+  "name": "Atharva Taide",
+  "verified": false,
+  "reason": "identity verified but no free image on Wikimedia Commons",
+  "wikipedia": "https://en.wikipedia.org/wiki/Atharva_Taide",
+  "wikidata": "https://www.wikidata.org/wiki/Q56678457",
+  "identity": "Wikidata DOB == PDF DOB"
+ },
+ "092-balasubramaniam-sachin": {
+  "done": true,
+  "name": "Balasubramaniam Sachin",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "093-kodimela-himateja": {
+  "done": true,
+  "name": "Kodimela Himateja",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "094-shikhar-mohan": {
+  "done": true,
+  "name": "Shikhar Mohan",
+  "verified": false,
+  "reason": "identity verified but no free image on Wikimedia Commons",
+  "wikipedia": "https://en.wikipedia.org/wiki/Shikhar_Mohan",
+  "wikidata": "https://www.wikidata.org/wiki/Q141947751",
+  "identity": "Wikidata DOB == PDF DOB"
+ },
+ "095-vihaan-malhotra": {
+  "done": true,
+  "name": "Vihaan Malhotra",
+  "verified": true,
+  "reason": null,
+  "source": "owner-supplied",
+  "identity": "Supplied by the site owner: cropped from a Royal Challengers Bengaluru squad screenshot, card labelled \"Vihaan Malhotra\"; Wikidata DOB == PDF DOB (https://www.wikidata.org/wiki/Q138339948)",
+  "file": "/images/players/095-vihaan-malhotra.webp",
+  "transparent": false,
+  "wikipedia": "https://en.wikipedia.org/wiki/Vihaan_Malhotra",
+  "wikidata": "https://www.wikidata.org/wiki/Q138339948"
+ },
+ "096-emanjot-singh-chahal": {
+  "done": true,
+  "name": "Emanjot Singh Chahal",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "097-karan-lal": {
+  "done": true,
+  "name": "Karan Lal",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "098-mangesh-yadav": {
+  "done": true,
+  "name": "Mangesh Yadav",
+  "verified": true,
+  "reason": null,
+  "source": "owner-supplied",
+  "identity": "Supplied by the site owner: cropped from a Royal Challengers Bengaluru squad screenshot, card labelled \"Mangesh Yadav\"",
+  "file": "/images/players/098-mangesh-yadav.webp",
+  "transparent": false
+ },
+ "099-md-kounain-quraishi": {
+  "done": true,
+  "name": "Md Kounain Quraishi",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "100-nachiket-bhute": {
+  "done": true,
+  "name": "Nachiket Bhute",
+  "verified": false,
+  "reason": "identity verified but no free image on Wikimedia Commons",
+  "wikipedia": "https://en.wikipedia.org/wiki/Nachiket_Bhute",
+  "wikidata": "https://www.wikidata.org/wiki/Q104775945",
+  "identity": "Wikidata DOB == PDF DOB"
+ },
+ "101-samant-jakhar": {
+  "done": true,
+  "name": "Samant Jakhar",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "102-sanvir-singh": {
+  "done": true,
+  "name": "Sanvir Singh",
+  "verified": true,
+  "reason": null,
+  "wikipedia": "https://en.wikipedia.org/wiki/Sanvir_Singh",
+  "wikidata": "https://www.wikidata.org/wiki/Q56809238",
+  "identity": "Wikidata DOB == PDF DOB",
+  "file": "/images/players/102-sanvir-singh.jpg",
+  "commonsFile": "Sanvir Singh.jpg",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:Sanvir_Singh.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "Dee03",
+  "transparent": false
+ },
+ "103-yudhvir-singh": {
+  "done": true,
+  "name": "Yudhvir Singh",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "104-andries-gous": {
+  "done": true,
+  "name": "Andries Gous",
+  "verified": false,
+  "reason": "identity verified but no free image on Wikimedia Commons",
+  "wikipedia": "https://en.wikipedia.org/wiki/Andries_Gous",
+  "wikidata": "https://www.wikidata.org/wiki/Q20981574",
+  "identity": "Wikidata DOB == PDF DOB"
+ },
+ "105-aryan-juyal": {
+  "done": true,
+  "name": "Aryan Juyal",
+  "verified": false,
+  "reason": "identity verified but no free image on Wikimedia Commons",
+  "wikipedia": "https://en.wikipedia.org/wiki/Aryan_Juyal",
+  "wikidata": "https://www.wikidata.org/wiki/Q56248299",
+  "identity": "Wikidata DOB == PDF DOB"
+ },
+ "106-harvansh-pangalia": {
+  "done": true,
+  "name": "Harvansh Pangalia",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "107-harvik-desai": {
+  "done": true,
+  "name": "Harvik Desai",
+  "verified": false,
+  "reason": "identity verified but no free image on Wikimedia Commons",
+  "wikipedia": "https://en.wikipedia.org/wiki/Harvik_Desai",
+  "wikidata": "https://www.wikidata.org/wiki/Q28843022",
+  "identity": "Wikidata DOB == PDF DOB"
+ },
+ "108-kunal-chandela": {
+  "done": true,
+  "name": "Kunal Chandela",
+  "verified": false,
+  "reason": "identity verified but no free image on Wikimedia Commons",
+  "wikipedia": "https://en.wikipedia.org/wiki/Kunal_Chandela",
+  "wikidata": "https://www.wikidata.org/wiki/Q43634088",
+  "identity": "Wikidata DOB == PDF DOB"
+ },
+ "109-kunal-singh-rathore": {
+  "done": true,
+  "name": "Kunal Singh Rathore",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "110-robin-minz": {
+  "done": true,
+  "name": "Robin Minz",
+  "verified": true,
+  "reason": null,
+  "source": "owner-supplied",
+  "identity": "Supplied by the site owner: cropped from a Mumbai Indians squad screenshot, card labelled \"Robin Minz\"; Wikidata DOB == PDF DOB (https://www.wikidata.org/wiki/Q123997251)",
+  "file": "/images/players/110-robin-minz.webp",
+  "transparent": false,
+  "wikipedia": "https://en.wikipedia.org/wiki/Robin_Minz",
+  "wikidata": "https://www.wikidata.org/wiki/Q123997251"
+ },
+ "111-ruchit-ahir": {
+  "done": true,
+  "name": "Ruchit Ahir",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "112-chetan-sakariya": {
+  "done": true,
+  "name": "Chetan Sakariya",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "113-harsh-raj": {
+  "done": true,
+  "name": "Harsh Raj",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "114-ishant-sharma": {
+  "done": true,
+  "name": "Ishant Sharma",
+  "verified": true,
+  "reason": null,
+  "wikipedia": "https://en.wikipedia.org/wiki/Ishant_Sharma",
+  "wikidata": "https://www.wikidata.org/wiki/Q3522062",
+  "identity": "Wikidata DOB == PDF DOB",
+  "file": "/images/players/114-ishant-sharma.jpg",
+  "commonsFile": "Ishant Sharma 4.jpg",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:Ishant_Sharma_4.jpg",
+  "license": "CC BY-SA 3.0",
+  "author": "Dee03",
+  "transparent": false
+ },
+ "115-m-nidheesh": {
+  "done": true,
+  "name": "M Nidheesh",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "116-rishabh-rajput": {
+  "done": true,
+  "name": "Rishabh Rajput",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "117-safvan-patel": {
+  "done": true,
+  "name": "Safvan Patel",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "118-simarjeet-singh": {
+  "done": true,
+  "name": "Simarjeet Singh",
+  "verified": false,
+  "reason": "identity verified but no free image on Wikimedia Commons",
+  "wikipedia": "https://en.wikipedia.org/wiki/Simarjeet_Singh",
+  "wikidata": "https://www.wikidata.org/wiki/Q56678462",
+  "identity": "Wikidata DOB == PDF DOB"
+ },
+ "119-vivek-shelar": {
+  "done": true,
+  "name": "Vivek Shelar",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "120-amit-kumar": {
+  "done": true,
+  "name": "Amit Kumar",
+  "verified": true,
+  "reason": null,
+  "source": "owner-supplied",
+  "identity": "Supplied by the site owner: cropped from a Sunrisers Hyderabad squad screenshot, card labelled \"Amit Kumar\"",
+  "file": "/images/players/120-amit-kumar.webp",
+  "transparent": false
+ },
+ "121-jhathavedh-subramanyan": {
+  "done": true,
+  "name": "Jhathavedh Subramanyan",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "122-karthik-b-nair": {
+  "done": true,
+  "name": "Karthik B Nair",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "123-mohit-rathee": {
+  "done": true,
+  "name": "Mohit Rathee",
+  "verified": false,
+  "reason": "identity verified but no free image on Wikimedia Commons",
+  "wikipedia": "https://en.wikipedia.org/wiki/Mohit_Rathee",
+  "wikidata": "https://www.wikidata.org/wiki/Q117465331",
+  "identity": "Wikidata DOB == PDF DOB"
+ },
+ "124-rahul-bhutra": {
+  "done": true,
+  "name": "Rahul Bhutra",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "125-rohan-bhutra": {
+  "done": true,
+  "name": "Rohan Bhutra",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "126-vignesh-puthur": {
+  "done": true,
+  "name": "Vignesh Puthur",
+  "verified": true,
+  "reason": null,
+  "source": "owner-supplied",
+  "identity": "Supplied by the site owner: cropped from a Rajasthan Royals squad screenshot, card labelled \"Vignesh Puthur\"; Wikidata DOB == PDF DOB (https://www.wikidata.org/wiki/Q133480897)",
+  "file": "/images/players/126-vignesh-puthur.webp",
+  "transparent": false,
+  "wikipedia": "https://en.wikipedia.org/wiki/Vignesh_Puthur",
+  "wikidata": "https://www.wikidata.org/wiki/Q133480897"
+ },
+ "127-vishal-nishad": {
+  "done": true,
+  "name": "Vishal Nishad",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "128-daniel-sams": {
+  "done": true,
+  "name": "Daniel Sams",
+  "verified": true,
+  "reason": null,
+  "wikipedia": "https://en.wikipedia.org/wiki/Daniel_Sams",
+  "wikidata": "https://www.wikidata.org/wiki/Q43379382",
+  "identity": "Wikidata DOB == PDF DOB",
+  "file": "/images/players/128-daniel-sams.jpg",
+  "commonsFile": "Daniel Sams Batting.jpg",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:Daniel_Sams_Batting.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "Neb",
+  "transparent": false
+ },
+ "129-david-wiese": {
+  "done": true,
+  "name": "David Wiese",
+  "verified": true,
+  "reason": null,
+  "wikipedia": "https://en.wikipedia.org/wiki/David_Wiese",
+  "wikidata": "https://www.wikidata.org/wiki/Q5241054",
+  "identity": "Wikidata DOB == PDF DOB",
+  "file": "/images/players/129-david-wiese.jpg",
+  "commonsFile": "DAVID WIESE (15702924581).jpg",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:DAVID_WIESE_(15702924581).jpg",
+  "license": "CC BY-SA 2.0",
+  "author": "NAPARAZZI",
+  "transparent": false
+ },
+ "130-matthew-forde": {
+  "done": true,
+  "name": "Matthew Forde",
+  "verified": false,
+  "reason": "identity verified but no free image on Wikimedia Commons",
+  "wikipedia": "https://en.wikipedia.org/wiki/Matthew_Forde",
+  "wikidata": "https://www.wikidata.org/wiki/Q115880445",
+  "identity": "Wikidata DOB == PDF DOB"
+ },
+ "131-mohammad-nabi": {
+  "done": true,
+  "name": "Mohammad Nabi",
+  "verified": true,
+  "reason": null,
+  "wikipedia": "https://en.wikipedia.org/wiki/Mohammad_Nabi",
+  "wikidata": "https://www.wikidata.org/wiki/Q1600257",
+  "identity": "Wikidata DOB == PDF DOB",
+  "file": "/images/players/131-mohammad-nabi.jpg",
+  "commonsFile": "Mohammad Nabi-Australia.jpg",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:Mohammad_Nabi-Australia.jpg",
+  "license": "CC BY-SA 3.0",
+  "author": "K Popal",
+  "transparent": false
+ },
+ "132-nqobani-mokoena": {
+  "done": true,
+  "name": "Nqobani Mokoena",
+  "verified": false,
+  "reason": "identity verified but no free image on Wikimedia Commons",
+  "wikipedia": "https://en.wikipedia.org/wiki/Nqobani_Mokoena",
+  "wikidata": "https://www.wikidata.org/wiki/Q138675637",
+  "identity": "Wikidata DOB == PDF DOB"
+ },
+ "133-roston-chase": {
+  "done": true,
+  "name": "Roston Chase",
+  "verified": true,
+  "reason": null,
+  "wikipedia": "https://en.wikipedia.org/wiki/Roston_Chase",
+  "wikidata": "https://www.wikidata.org/wiki/Q22003618",
+  "identity": "Wikidata DOB == PDF DOB",
+  "file": "/images/players/133-roston-chase.jpg",
+  "commonsFile": "Roston Chase batting at Perth Stadium, First Test Australia versus West Indies, 2 December 2022 11.jpg",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:Roston_Chase_batting_at_Perth_Stadium,_First_Test_Australia_versus_West_Indies,_2_December_2022_11.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "Calistemon",
+  "transparent": false
+ },
+ "134-adam-milne": {
+  "done": true,
+  "name": "Adam Milne",
+  "verified": true,
+  "reason": null,
+  "source": "owner-supplied",
+  "identity": "Supplied by the site owner: cropped from a Rajasthan Royals squad screenshot, card labelled \"Adam Milne\"; Wikidata DOB == PDF DOB (https://www.wikidata.org/wiki/Q4679499)",
+  "file": "/images/players/134-adam-milne.webp",
+  "transparent": false,
+  "wikipedia": "https://en.wikipedia.org/wiki/Adam_Milne",
+  "wikidata": "https://www.wikidata.org/wiki/Q4679499"
+ },
+ "135-blessing-muzarabani": {
+  "done": true,
+  "name": "Blessing Muzarabani",
+  "verified": true,
+  "reason": null,
+  "source": "owner-supplied",
+  "identity": "Supplied by the site owner: cropped from a Kolkata Knight Riders squad screenshot, card labelled \"Blessing Muzarabani\"; Wikidata DOB == PDF DOB (https://www.wikidata.org/wiki/Q41585980)",
+  "file": "/images/players/135-blessing-muzarabani.webp",
+  "transparent": false,
+  "wikipedia": "https://en.wikipedia.org/wiki/Blessing_Muzarabani",
+  "wikidata": "https://www.wikidata.org/wiki/Q41585980"
+ },
+ "136-dilshan-madushanka": {
+  "done": true,
+  "name": "Dilshan Madushanka",
+  "verified": true,
+  "reason": null,
+  "source": "owner-supplied",
+  "identity": "Supplied by the site owner: cropped from a Sunrisers Hyderabad squad screenshot, card labelled \"Dilshan Madushanka\"; Wikidata DOB == PDF DOB (https://www.wikidata.org/wiki/Q87645836)",
+  "file": "/images/players/136-dilshan-madushanka.webp",
+  "transparent": false,
+  "wikipedia": "https://en.wikipedia.org/wiki/Dilshan_Madushanka",
+  "wikidata": "https://www.wikidata.org/wiki/Q87645836"
+ },
+ "137-fazalhaq-farooqi": {
+  "done": true,
+  "name": "Fazalhaq Farooqi",
+  "verified": true,
+  "reason": null,
+  "wikipedia": "https://en.wikipedia.org/wiki/Fazalhaq_Farooqi",
+  "wikidata": "https://www.wikidata.org/wiki/Q43181870",
+  "identity": "Wikidata DOB == PDF DOB",
+  "file": "/images/players/137-fazalhaq-farooqi.jpg",
+  "commonsFile": "Fazalhaq Farooqi.jpg",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:Fazalhaq_Farooqi.jpg",
+  "license": "CC BY 3.0",
+  "author": "Afghanistan Cricket Board Official",
+  "transparent": false
+ },
+ "138-gerald-coetzee": {
+  "done": true,
+  "name": "Gerald Coetzee",
+  "verified": true,
+  "reason": null,
+  "wikipedia": "https://en.wikipedia.org/wiki/Gerald_Coetzee",
+  "wikidata": "https://www.wikidata.org/wiki/Q57313948",
+  "identity": "Wikidata DOB == PDF DOB",
+  "file": "/images/players/138-gerald-coetzee.jpg",
+  "commonsFile": "RSA vs AUS Day 2 - Gerald Coetzee.jpg",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:RSA_vs_AUS_Day_2_-_Gerald_Coetzee.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "EGilham",
+  "transparent": false
+ },
+ "139-ottneil-baartman": {
+  "done": true,
+  "name": "Ottneil Baartman",
+  "verified": false,
+  "reason": "identity verified but no free image on Wikimedia Commons",
+  "wikipedia": "https://en.wikipedia.org/wiki/Ottniel_Baartman",
+  "wikidata": "https://www.wikidata.org/wiki/Q27744669",
+  "identity": "Wikidata DOB == PDF DOB"
+ },
+ "140-umesh-yadav": {
+  "done": true,
+  "name": "Umesh Yadav",
+  "verified": true,
+  "reason": null,
+  "wikipedia": "https://en.wikipedia.org/wiki/Umesh_Yadav",
+  "wikidata": "https://www.wikidata.org/wiki/Q3521468",
+  "identity": "Wikidata DOB == PDF DOB",
+  "file": "/images/players/140-umesh-yadav.jpg",
+  "commonsFile": "Umesh Yadav.jpg",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:Umesh_Yadav.jpg",
+  "license": "CC BY-SA 3.0",
+  "author": "Dee03",
+  "transparent": false
+ },
+ "141-will-o-rourke": {
+  "done": true,
+  "name": "Will O'Rourke",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "142-ajay-mandal": {
+  "done": true,
+  "name": "Ajay Mandal",
+  "verified": false,
+  "reason": "identity verified but no free image on Wikimedia Commons",
+  "wikipedia": "https://en.wikipedia.org/wiki/Ajay_Mandal",
+  "wikidata": "https://www.wikidata.org/wiki/Q27469917",
+  "identity": "Wikidata DOB == PDF DOB"
+ },
+ "143-aman-mokhade": {
+  "done": true,
+  "name": "Aman Mokhade",
+  "verified": false,
+  "reason": "identity verified but no free image on Wikimedia Commons",
+  "wikipedia": "https://en.wikipedia.org/wiki/Aman_Mokhade",
+  "wikidata": "https://www.wikidata.org/wiki/Q137794126",
+  "identity": "Wikidata DOB == PDF DOB"
+ },
+ "144-ankit-kumar": {
+  "done": true,
+  "name": "Ankit Kumar",
+  "verified": false,
+  "reason": "identity verified but no free image on Wikimedia Commons",
+  "wikipedia": "https://en.wikipedia.org/wiki/Ankit_Kumar",
+  "wikidata": "https://www.wikidata.org/wiki/Q59728125",
+  "identity": "Wikidata DOB == PDF DOB"
+ },
+ "145-anmolpreet-singh": {
+  "done": true,
+  "name": "Anmolpreet Singh",
+  "verified": true,
+  "reason": null,
+  "wikipedia": "https://en.wikipedia.org/wiki/Anmolpreet_Singh",
+  "wikidata": "https://www.wikidata.org/wiki/Q23761384",
+  "identity": "Wikidata DOB == PDF DOB",
+  "file": "/images/players/145-anmolpreet-singh.jpg",
+  "commonsFile": "Anmolpreet Singh 2.jpg",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:Anmolpreet_Singh_2.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "Dee03",
+  "transparent": false
+ },
+ "146-jay-jain": {
+  "done": true,
+  "name": "Jay Jain",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "147-manan-vohra": {
+  "done": true,
+  "name": "Manan Vohra",
+  "verified": true,
+  "reason": null,
+  "wikipedia": "https://en.wikipedia.org/wiki/Manan_Vohra",
+  "wikidata": "https://www.wikidata.org/wiki/Q6746878",
+  "identity": "Wikidata DOB == PDF DOB",
+  "file": "/images/players/147-manan-vohra.jpg",
+  "commonsFile": "MananVohra Magic book of record.jpg",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:MananVohra_Magic_book_of_record.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "Magic Book of Record",
+  "transparent": false
+ },
+ "148-paul-walter": {
+  "done": true,
+  "name": "Paul Walter",
+  "verified": false,
+  "reason": "identity verified but no free image on Wikimedia Commons",
+  "wikipedia": "https://en.wikipedia.org/wiki/Paul_Walter",
+  "wikidata": "https://www.wikidata.org/wiki/Q25172128",
+  "identity": "Wikidata DOB == PDF DOB"
+ },
+ "149-rahul-kumar": {
+  "done": true,
+  "name": "Rahul Kumar",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "150-arjun-rajput": {
+  "done": true,
+  "name": "Arjun Rajput",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "151-ayush-vartak": {
+  "done": true,
+  "name": "Ayush Vartak",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "152-deepesh-devendran": {
+  "done": true,
+  "name": "Deepesh Devendran",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "153-kartik-yadav": {
+  "done": true,
+  "name": "Kartik Yadav",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "154-mohit-ulva": {
+  "done": true,
+  "name": "Mohit Ulva",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "155-r-s-ambrish": {
+  "done": true,
+  "name": "R S Ambrish",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "156-tripuresh-singh": {
+  "done": true,
+  "name": "Tripuresh Singh",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "157-varun-bisht": {
+  "done": true,
+  "name": "Varun Bisht",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "158-abhishek-pathak": {
+  "done": true,
+  "name": "Abhishek Pathak",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "159-aditya-raval": {
+  "done": true,
+  "name": "Aditya Raval",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "160-ashish-siwach": {
+  "done": true,
+  "name": "Ashish Siwach",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "161-athish-sr": {
+  "done": true,
+  "name": "Athish SR",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "162-dinesh-bana": {
+  "done": true,
+  "name": "Dinesh Bana",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "163-hardik-tamore": {
+  "done": true,
+  "name": "Hardik Tamore",
+  "verified": false,
+  "reason": "identity verified but no free image on Wikimedia Commons",
+  "wikipedia": "https://en.wikipedia.org/wiki/Hardik_Tamore",
+  "wikidata": "https://www.wikidata.org/wiki/Q81700123",
+  "identity": "Wikidata DOB == PDF DOB"
+ },
+ "164-rituraj-sharma": {
+  "done": true,
+  "name": "Rituraj Sharma",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "165-tushar-raheja": {
+  "done": true,
+  "name": "Tushar Raheja",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "166-jakeem-pollard": {
+  "done": true,
+  "name": "Jakeem Pollard",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "167-km-asif": {
+  "done": true,
+  "name": "KM Asif",
+  "verified": false,
+  "reason": "identity verified but no free image on Wikimedia Commons",
+  "wikipedia": "https://en.wikipedia.org/wiki/KM_Asif",
+  "wikidata": "https://www.wikidata.org/wiki/Q47508041",
+  "identity": "Wikidata DOB == PDF DOB"
+ },
+ "168-kuldip-yadav": {
+  "done": true,
+  "name": "Kuldip Yadav",
+  "verified": false,
+  "reason": "identity verified but no free image on Wikimedia Commons",
+  "wikipedia": "https://en.wikipedia.org/wiki/Kuldip_Yadav",
+  "wikidata": "https://www.wikidata.org/wiki/Q75489452",
+  "identity": "Wikidata DOB == PDF DOB"
+ },
+ "169-navpreet-singh": {
+  "done": true,
+  "name": "Navpreet Singh",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "170-pranav-ragavendra": {
+  "done": true,
+  "name": "Pranav Ragavendra",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "171-sahil-bhaskar": {
+  "done": true,
+  "name": "Sahil Bhaskar",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "172-sayan-ghosh": {
+  "done": true,
+  "name": "Sayan Ghosh",
+  "verified": false,
+  "reason": "identity verified but no free image on Wikimedia Commons",
+  "wikipedia": "https://en.wikipedia.org/wiki/Sayan_Ghosh",
+  "wikidata": "https://www.wikidata.org/wiki/Q22004536",
+  "identity": "Wikidata DOB == PDF DOB"
+ },
+ "173-tom-balkin": {
+  "done": true,
+  "name": "Tom Balkin",
+  "verified": false,
+  "reason": "identity verified but no free image on Wikimedia Commons",
+  "wikipedia": "https://en.wikipedia.org/wiki/Thomas_Balkin",
+  "wikidata": "https://www.wikidata.org/wiki/Q137600364",
+  "identity": "Wikidata DOB == PDF DOB"
+ },
+ "174-aniket-rahal": {
+  "done": true,
+  "name": "Aniket Rahal",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "175-jassinder-singh": {
+  "done": true,
+  "name": "Jassinder Singh",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "176-jikku-bright": {
+  "done": true,
+  "name": "Jikku Bright",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "177-jishan-adil": {
+  "done": true,
+  "name": "Jishan Adil",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "178-khairullah-nikmal": {
+  "done": true,
+  "name": "Khairullah Nikmal",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "179-mayur-patel": {
+  "done": true,
+  "name": "Mayur Patel",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "180-ramesh-kumar": {
+  "done": true,
+  "name": "Ramesh Kumar",
+  "verified": false,
+  "reason": "identity verified but no free image on Wikimedia Commons",
+  "wikipedia": "https://en.wikipedia.org/wiki/Ramesh_Kumar_%28cricketer%29",
+  "wikidata": "https://www.wikidata.org/wiki/Q110937057",
+  "identity": "Wikidata DOB == PDF DOB"
+ },
+ "181-tejpreet-singh": {
+  "done": true,
+  "name": "Tejpreet Singh",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "182-chris-green": {
+  "done": true,
+  "name": "Chris Green",
+  "verified": true,
+  "reason": null,
+  "wikipedia": "https://en.wikipedia.org/wiki/Chris_Green_%28cricketer%29",
+  "wikidata": "https://www.wikidata.org/wiki/Q18686459",
+  "identity": "Wikidata DOB == PDF DOB",
+  "file": "/images/players/182-chris-green.jpg",
+  "commonsFile": "Cricketer Chris Green Oran Park 26 October 2025.jpg",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:Cricketer_Chris_Green_Oran_Park_26_October_2025.jpg",
+  "license": "CC0",
+  "author": "Servite et contribuere",
+  "transparent": false
+ },
+ "183-dunith-wellalage": {
+  "done": true,
+  "name": "Dunith Wellalage",
+  "verified": false,
+  "reason": "identity verified but no free image on Wikimedia Commons",
+  "wikipedia": "https://en.wikipedia.org/wiki/Dunith_Wellalage",
+  "wikidata": "https://www.wikidata.org/wiki/Q78587030",
+  "identity": "Wikidata DOB == PDF DOB"
+ },
+ "184-eathan-bosch": {
+  "done": true,
+  "name": "Eathan Bosch",
+  "verified": false,
+  "reason": "identity verified but no free image on Wikimedia Commons",
+  "wikipedia": "https://en.wikipedia.org/wiki/Eathan_Bosch",
+  "wikidata": "https://www.wikidata.org/wiki/Q28313084",
+  "identity": "Wikidata DOB == PDF DOB"
+ },
+ "185-jason-smith": {
+  "done": true,
+  "name": "Jason Smith",
+  "verified": false,
+  "reason": "identity verified but no free image on Wikimedia Commons",
+  "wikipedia": "https://en.wikipedia.org/wiki/Jason_Smith_%28cricketer%29",
+  "wikidata": "https://www.wikidata.org/wiki/Q20981948",
+  "identity": "Wikidata DOB == PDF DOB"
+ },
+ "186-zak-foulkes": {
+  "done": true,
+  "name": "Zak Foulkes",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "187-billy-stanlake": {
+  "done": true,
+  "name": "Billy Stanlake",
+  "verified": true,
+  "reason": null,
+  "wikipedia": "https://en.wikipedia.org/wiki/Billy_Stanlake",
+  "wikidata": "https://www.wikidata.org/wiki/Q21622952",
+  "identity": "Wikidata DOB == PDF DOB",
+  "file": "/images/players/187-billy-stanlake.jpg",
+  "commonsFile": "2018.02.03.19.47.57-Billy Stanlake (40429028151).jpg",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:2018.02.03.19.47.57-Billy_Stanlake_(40429028151).jpg",
+  "license": "CC BY 2.0",
+  "author": "www.davidmolloyphotography.com from Sydney, Australia",
+  "transparent": false
+ },
+ "188-dushmantha-chameera": {
+  "done": true,
+  "name": "Dushmantha Chameera",
+  "verified": true,
+  "reason": null,
+  "source": "owner-supplied",
+  "identity": "Supplied by the site owner: cropped from a Delhi Capitals squad screenshot, card labelled \"Dushmantha Chameera\"; Wikidata DOB == PDF DOB (https://www.wikidata.org/wiki/Q18921524)",
+  "file": "/images/players/188-dushmantha-chameera.webp",
+  "transparent": false,
+  "wikipedia": "https://en.wikipedia.org/wiki/Dushmantha_Chameera",
+  "wikidata": "https://www.wikidata.org/wiki/Q18921524"
+ },
+ "189-kwena-maphaka": {
+  "done": true,
+  "name": "Kwena Maphaka",
+  "verified": true,
+  "reason": null,
+  "source": "owner-supplied",
+  "identity": "Supplied by the site owner: cropped from a Rajasthan Royals squad screenshot, card labelled \"Kwena Maphaka\"; Wikidata DOB == PDF DOB (https://www.wikidata.org/wiki/Q124448793)",
+  "file": "/images/players/189-kwena-maphaka.webp",
+  "transparent": false,
+  "wikipedia": "https://en.wikipedia.org/wiki/Kwena_Maphaka",
+  "wikidata": "https://www.wikidata.org/wiki/Q124448793"
+ },
+ "190-lizaad-williams": {
+  "done": true,
+  "name": "Lizaad Williams",
+  "verified": false,
+  "reason": "identity verified but no free image on Wikimedia Commons",
+  "wikipedia": "https://en.wikipedia.org/wiki/Lizaad_Williams",
+  "wikidata": "https://www.wikidata.org/wiki/Q6660453",
+  "identity": "Wikidata DOB == PDF DOB"
+ },
+ "191-matthew-fisher": {
+  "done": true,
+  "name": "Matthew Fisher",
+  "verified": true,
+  "reason": null,
+  "wikipedia": "https://en.wikipedia.org/wiki/Matthew_Fisher_%28New_Zealand_cricketer%29",
+  "wikidata": "https://www.wikidata.org/wiki/Q85784350",
+  "identity": "Wikidata DOB == PDF DOB",
+  "file": "/images/players/191-matthew-fisher.jpg",
+  "commonsFile": "Matt Fisher.jpg",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:Matt_Fisher.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "JaumeBG",
+  "transparent": false
+ },
+ "192-aarya-desai": {
+  "done": true,
+  "name": "Aarya Desai",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "193-adarsh-singh": {
+  "done": true,
+  "name": "Adarsh Singh",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "194-danish-malewar": {
+  "done": true,
+  "name": "Danish Malewar",
+  "verified": true,
+  "reason": null,
+  "source": "owner-supplied",
+  "identity": "Supplied by the site owner: cropped from a Mumbai Indians squad screenshot, card labelled \"Danish Malewar\"",
+  "file": "/images/players/194-danish-malewar.webp",
+  "transparent": false
+ },
+ "195-parth-choudhary": {
+  "done": true,
+  "name": "Parth Choudhary",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "196-rohan-kunnummal": {
+  "done": true,
+  "name": "Rohan Kunnummal",
+  "verified": false,
+  "reason": "identity verified but no free image on Wikimedia Commons",
+  "wikipedia": "https://en.wikipedia.org/wiki/Rohan_Kunnummal",
+  "wikidata": "https://www.wikidata.org/wiki/Q28868016",
+  "identity": "Wikidata DOB == PDF DOB"
+ },
+ "197-sachin-yadav": {
+  "done": true,
+  "name": "Sachin Yadav",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "198-salman-nizar": {
+  "done": true,
+  "name": "Salman Nizar",
+  "verified": false,
+  "reason": "identity verified but no free image on Wikimedia Commons",
+  "wikipedia": "https://en.wikipedia.org/wiki/Salman_Nizar",
+  "wikidata": "https://www.wikidata.org/wiki/Q28840011",
+  "identity": "Wikidata DOB == PDF DOB"
+ },
+ "199-yajas-sharma": {
+  "done": true,
+  "name": "Yajas Sharma",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "200-aman-bhadoriya": {
+  "done": true,
+  "name": "Aman Bhadoriya",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "201-arjun-azad": {
+  "done": true,
+  "name": "Arjun Azad",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "202-aryaman-singh": {
+  "done": true,
+  "name": "Aryaman Singh",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "203-maxwell-swaminathan": {
+  "done": true,
+  "name": "Maxwell Swaminathan",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "204-pugazhendi-akash": {
+  "done": true,
+  "name": "Pugazhendi Akash",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "205-ritik-tada": {
+  "done": true,
+  "name": "Ritik Tada",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "206-sunny-sandhu": {
+  "done": true,
+  "name": "Sunny Sandhu",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "207-yash-kadam": {
+  "done": true,
+  "name": "Yash Kadam",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "208-anshuman-hooda": {
+  "done": true,
+  "name": "Anshuman Hooda",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "209-arbind-rai": {
+  "done": true,
+  "name": "Arbind Rai",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "210-atif-mushtaq": {
+  "done": true,
+  "name": "Atif Mushtaq",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "211-ishant-bhardwaj": {
+  "done": true,
+  "name": "Ishant Bhardwaj",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "212-jj-basson": {
+  "done": true,
+  "name": "JJ Basson",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "213-rakshan-readdi": {
+  "done": true,
+  "name": "Rakshan Readdi",
+  "verified": false,
+  "reason": "identity verified but no free image on Wikimedia Commons",
+  "wikipedia": "https://en.wikipedia.org/wiki/Rakshan_Readdi",
+  "wikidata": "https://www.wikidata.org/wiki/Q104839454",
+  "identity": "Wikidata DOB == PDF DOB"
+ },
+ "214-vidwath-kaverappa": {
+  "done": true,
+  "name": "Vidwath Kaverappa",
+  "verified": false,
+  "reason": "identity verified but no free image on Wikimedia Commons",
+  "wikipedia": "https://en.wikipedia.org/wiki/Vidwath_Kaverappa",
+  "wikidata": "https://www.wikidata.org/wiki/Q117466715",
+  "identity": "Wikidata DOB == PDF DOB"
+ },
+ "215-vijay-kumar": {
+  "done": true,
+  "name": "Vijay Kumar",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "216-blair-tickner": {
+  "done": true,
+  "name": "Blair Tickner",
+  "verified": true,
+  "reason": null,
+  "wikipedia": "https://en.wikipedia.org/wiki/Blair_Tickner",
+  "wikidata": "https://www.wikidata.org/wiki/Q23761521",
+  "identity": "Wikidata DOB == PDF DOB",
+  "file": "/images/players/216-blair-tickner.jpg",
+  "commonsFile": "1 03 Blair Tickner.jpg",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:1_03_Blair_Tickner.jpg",
+  "license": "Public domain",
+  "author": "Dave Morton",
+  "transparent": false
+ },
+ "217-jayden-seales": {
+  "done": true,
+  "name": "Jayden Seales",
+  "verified": false,
+  "reason": "identity verified but no free image on Wikimedia Commons",
+  "wikipedia": "https://en.wikipedia.org/wiki/Jayden_Seales",
+  "wikidata": "https://www.wikidata.org/wiki/Q98457210",
+  "identity": "Wikidata DOB == PDF DOB"
+ },
+ "218-matthew-potts": {
+  "done": true,
+  "name": "Matthew Potts",
+  "verified": true,
+  "reason": null,
+  "wikipedia": "https://en.wikipedia.org/wiki/Matthew_Potts",
+  "wikidata": "https://www.wikidata.org/wiki/Q30158066",
+  "identity": "Wikidata DOB == PDF DOB",
+  "file": "/images/players/218-matthew-potts.jpg",
+  "commonsFile": "1 04 Matthew Potts.jpg",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:1_04_Matthew_Potts.jpg",
+  "license": "Public domain",
+  "author": "Dave Morton",
+  "transparent": false
+ },
+ "219-reece-topley": {
+  "done": true,
+  "name": "Reece Topley",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "220-richard-gleeson": {
+  "done": true,
+  "name": "Richard Gleeson",
+  "verified": true,
+  "reason": null,
+  "wikipedia": "https://en.wikipedia.org/wiki/Richard_Gleeson",
+  "wikidata": "https://www.wikidata.org/wiki/Q20876688",
+  "identity": "Wikidata DOB == PDF DOB",
+  "file": "/images/players/220-richard-gleeson.jpg",
+  "commonsFile": "Richard Gleeson.jpg",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:Richard_Gleeson.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "Charltonkyle",
+  "transparent": false
+ },
+ "221-anirudh-singh": {
+  "done": true,
+  "name": "Anirudh Singh",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "222-anmol-sharma": {
+  "done": true,
+  "name": "Anmol Sharma",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "223-matthew-de-villiers": {
+  "done": true,
+  "name": "Matthew de Villiers",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "224-musaif-ajaz": {
+  "done": true,
+  "name": "Musaif Ajaz",
+  "verified": false,
+  "reason": "identity verified but no free image on Wikimedia Commons",
+  "wikipedia": "https://en.wikipedia.org/wiki/Musaif_Ajaz",
+  "wikidata": "https://www.wikidata.org/wiki/Q60286921",
+  "identity": "Wikidata DOB == PDF DOB"
+ },
+ "225-rahul-raj-namala": {
+  "done": true,
+  "name": "Rahul Raj Namala",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "226-atharva-ankolekar": {
+  "done": true,
+  "name": "Atharva Ankolekar",
+  "verified": true,
+  "reason": null,
+  "source": "owner-supplied",
+  "identity": "Supplied by the site owner: cropped from a Mumbai Indians squad screenshot, card labelled \"Atharva Ankolekar\"; Wikidata DOB == PDF DOB (https://www.wikidata.org/wiki/Q83890076)",
+  "file": "/images/players/226-atharva-ankolekar.webp",
+  "transparent": false,
+  "wikipedia": "https://en.wikipedia.org/wiki/Atharva_Ankolekar",
+  "wikidata": "https://www.wikidata.org/wiki/Q83890076"
+ },
+ "227-daksh-kamra": {
+  "done": true,
+  "name": "Daksh Kamra",
+  "verified": true,
+  "reason": null,
+  "source": "owner-supplied",
+  "identity": "Supplied by the site owner: cropped from a Kolkata Knight Riders squad screenshot, card labelled \"Daksh Kamra\"",
+  "file": "/images/players/227-daksh-kamra.webp",
+  "transparent": false
+ },
+ "228-dev-lakra": {
+  "done": true,
+  "name": "Dev Lakra",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "229-eden-apple-tom": {
+  "done": true,
+  "name": "Eden Apple Tom",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "230-jordan-thompson": {
+  "done": true,
+  "name": "Jordan Thompson",
+  "verified": true,
+  "reason": null,
+  "wikipedia": "https://en.wikipedia.org/wiki/Jordan_Thompson_%28cricketer%29",
+  "wikidata": "https://www.wikidata.org/wiki/Q55615300",
+  "identity": "Wikidata DOB == PDF DOB",
+  "file": "/images/players/230-jordan-thompson.jpg",
+  "commonsFile": "1 21 Jordan Thompson.jpg",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:1_21_Jordan_Thompson.jpg",
+  "license": "Public domain",
+  "author": "Dave Morton",
+  "transparent": false
+ },
+ "231-madhav-singh-pathania": {
+  "done": true,
+  "name": "Madhav Singh Pathania",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "232-sairaj-patil": {
+  "done": true,
+  "name": "Sairaj Patil",
+  "verified": false,
+  "reason": "identity verified but no free image on Wikimedia Commons",
+  "wikipedia": "https://en.wikipedia.org/wiki/Sairaj_Patil",
+  "wikidata": "https://www.wikidata.org/wiki/Q28549300",
+  "identity": "Wikidata DOB == PDF DOB"
+ },
+ "233-swapnil-singh": {
+  "done": true,
+  "name": "Swapnil Singh",
+  "verified": true,
+  "reason": null,
+  "source": "owner-supplied",
+  "identity": "Supplied by the site owner: cropped from a Royal Challengers Bengaluru squad screenshot, card labelled \"Swapnil Singh\"; Wikidata DOB == PDF DOB (https://www.wikidata.org/wiki/Q21063151)",
+  "file": "/images/players/233-swapnil-singh.webp",
+  "transparent": false,
+  "wikipedia": "https://en.wikipedia.org/wiki/Swapnil_Singh",
+  "wikidata": "https://www.wikidata.org/wiki/Q21063151"
+ },
+ "234-divansh-rawat": {
+  "done": true,
+  "name": "Divansh Rawat",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "235-ganesh-suthar": {
+  "done": true,
+  "name": "Ganesh Suthar",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "236-jitender-rana": {
+  "done": true,
+  "name": "Jitender Rana",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "237-lalit-yadav": {
+  "done": true,
+  "name": "Lalit Yadav",
+  "verified": false,
+  "reason": "identity verified but no free image on Wikimedia Commons",
+  "wikipedia": "https://en.wikipedia.org/wiki/Lalit_Yadav_%28Vidarbha_cricketer%29",
+  "wikidata": "https://www.wikidata.org/wiki/Q27448029",
+  "identity": "Wikidata DOB == PDF DOB"
+ },
+ "238-manit-jasrotia": {
+  "done": true,
+  "name": "Manit Jasrotia",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "239-parush-mandal": {
+  "done": true,
+  "name": "Parush Mandal",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "240-dheeraj-kumar": {
+  "done": true,
+  "name": "Dheeraj Kumar",
+  "verified": false,
+  "reason": "identity verified but no free image on Wikimedia Commons",
+  "wikipedia": "https://en.wikipedia.org/wiki/Dheeraj_Kumar_%28Andhra_Pradesh_cricketer%29",
+  "wikidata": "https://www.wikidata.org/wiki/Q105085944",
+  "identity": "Wikidata DOB == PDF DOB"
+ },
+ "241-s-sooraj-varma": {
+  "done": true,
+  "name": "S Sooraj Varma",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "242-shubham-khajuria": {
+  "done": true,
+  "name": "Shubham Khajuria",
+  "verified": false,
+  "reason": "identity verified but no free image on Wikimedia Commons",
+  "wikipedia": "https://en.wikipedia.org/wiki/Shubham_Khajuria",
+  "wikidata": "https://www.wikidata.org/wiki/Q18637564",
+  "identity": "Wikidata DOB == PDF DOB"
+ },
+ "243-sumeir-zaveri": {
+  "done": true,
+  "name": "Sumeir Zaveri",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "244-yash-bhatia": {
+  "done": true,
+  "name": "Yash Bhatia",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "245-aman-khan": {
+  "done": true,
+  "name": "Aman Khan",
+  "verified": false,
+  "reason": "identity verified but no free image on Wikimedia Commons",
+  "wikipedia": "https://en.wikipedia.org/wiki/Aman_Hakim_Khan",
+  "wikidata": "https://www.wikidata.org/wiki/Q105833616",
+  "identity": "Wikidata DOB == PDF DOB"
+ },
+ "246-atit-sheth": {
+  "done": true,
+  "name": "Atit Sheth",
+  "verified": false,
+  "reason": "identity verified but no free image on Wikimedia Commons",
+  "wikipedia": "https://en.wikipedia.org/wiki/Atit_Sheth",
+  "wikidata": "https://www.wikidata.org/wiki/Q21622860",
+  "identity": "Wikidata DOB == PDF DOB"
+ },
+ "247-chiragvir-dhindsa": {
+  "done": true,
+  "name": "Chiragvir Dhindsa",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "248-hrithik-shokeen": {
+  "done": true,
+  "name": "Hrithik Shokeen",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "249-mayank-rawat": {
+  "done": true,
+  "name": "Mayank Rawat",
+  "verified": true,
+  "reason": null,
+  "source": "owner-supplied",
+  "identity": "Supplied by the site owner: cropped from a Mumbai Indians squad screenshot, card labelled \"Mayank Rawat\"",
+  "file": "/images/players/249-mayank-rawat.webp",
+  "transparent": false
+ },
+ "250-praveen-dubey": {
+  "done": true,
+  "name": "Praveen Dubey",
+  "verified": true,
+  "reason": null,
+  "source": "owner-supplied",
+  "identity": "Supplied by the site owner: cropped from a Punjab Kings squad screenshot, card labelled \"Pravin Dubey\"; Wikidata DOB == PDF DOB (https://www.wikidata.org/wiki/Q23007810)",
+  "file": "/images/players/250-praveen-dubey.webp",
+  "transparent": false,
+  "wikipedia": "https://en.wikipedia.org/wiki/Praveen_Dubey",
+  "wikidata": "https://www.wikidata.org/wiki/Q23007810"
+ },
+ "251-tanush-kotian": {
+  "done": true,
+  "name": "Tanush Kotian",
+  "verified": false,
+  "reason": "identity verified but no free image on Wikimedia Commons",
+  "wikipedia": "https://en.wikipedia.org/wiki/Tanush_Kotian",
+  "wikidata": "https://www.wikidata.org/wiki/Q60194560",
+  "identity": "Wikidata DOB == PDF DOB"
+ },
+ "252-yuvraj-chaudhary": {
+  "done": true,
+  "name": "Yuvraj Chaudhary",
+  "verified": false,
+  "reason": "identity verified but no free image on Wikimedia Commons",
+  "wikipedia": "https://en.wikipedia.org/wiki/Yuvraj_Chaudhary",
+  "wikidata": "https://www.wikidata.org/wiki/Q109489879",
+  "identity": "Wikidata DOB == PDF DOB"
+ },
+ "253-ajay-yadav": {
+  "done": true,
+  "name": "Ajay Yadav",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "254-gideon-peters": {
+  "done": true,
+  "name": "Gideon Peters",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "255-harsh-tanna": {
+  "done": true,
+  "name": "Harsh Tanna",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "256-irfan-umair": {
+  "done": true,
+  "name": "Irfan Umair",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "257-sayed-irfan-aftab": {
+  "done": true,
+  "name": "Sayed Irfan Aftab",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "258-sunil-kumar": {
+  "done": true,
+  "name": "Sunil Kumar",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "259-divyansh-joshi": {
+  "done": true,
+  "name": "Divyansh Joshi",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "260-kartik-siddhu": {
+  "done": true,
+  "name": "Kartik Siddhu",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "261-r-rajkumar": {
+  "done": true,
+  "name": "R Rajkumar",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "262-rajandeep-singh": {
+  "done": true,
+  "name": "Rajandeep Singh",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "263-sammar-gajjar": {
+  "done": true,
+  "name": "Sammar Gajjar",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "264-shubhang-hegde": {
+  "done": true,
+  "name": "Shubhang Hegde",
+  "verified": false,
+  "reason": "identity verified but no free image on Wikimedia Commons",
+  "wikipedia": "https://en.wikipedia.org/wiki/Shubhang_Hegde",
+  "wikidata": "https://www.wikidata.org/wiki/Q60475617",
+  "identity": "Wikidata DOB == PDF DOB"
+ },
+ "265-vanshaj-sharma": {
+  "done": true,
+  "name": "Vanshaj Sharma",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "266-yash-dabas": {
+  "done": true,
+  "name": "Yash Dabas",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "267-amshi-de-silva": {
+  "done": true,
+  "name": "Amshi de Silva",
+  "verified": false,
+  "reason": "identity verified but no free image on Wikimedia Commons",
+  "wikipedia": "https://en.wikipedia.org/wiki/Amshi_de_Silva",
+  "wikidata": "https://www.wikidata.org/wiki/Q109284766",
+  "identity": "Wikidata DOB == PDF DOB"
+ },
+ "268-aryan-pandey": {
+  "done": true,
+  "name": "Aryan Pandey",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "269-ashwanth-valthapa": {
+  "done": true,
+  "name": "Ashwanth Valthapa",
+  "verified": false,
+  "reason": "identity verified but no free image on Wikimedia Commons",
+  "wikipedia": "https://en.wikipedia.org/wiki/Ashwanth_Valthapa",
+  "wikidata": "https://www.wikidata.org/wiki/Q123705563",
+  "identity": "Wikidata DOB == PDF DOB"
+ },
+ "270-harsh-tyagi": {
+  "done": true,
+  "name": "Harsh Tyagi",
+  "verified": false,
+  "reason": "identity verified but no free image on Wikimedia Commons",
+  "wikipedia": "https://en.wikipedia.org/wiki/Harsh_Tyagi",
+  "wikidata": "https://www.wikidata.org/wiki/Q56678459",
+  "identity": "Wikidata DOB == PDF DOB"
+ },
+ "271-luckyraj-vaghela": {
+  "done": true,
+  "name": "Luckyraj Vaghela",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "272-mopada-ravikiran": {
+  "done": true,
+  "name": "Mopada Ravikiran",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "273-rohit-kumar": {
+  "done": true,
+  "name": "Rohit Kumar",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "274-yash-rathod": {
+  "done": true,
+  "name": "Yash Rathod",
+  "verified": false,
+  "reason": "identity verified but no free image on Wikimedia Commons",
+  "wikipedia": "https://en.wikipedia.org/wiki/Yash_Rathod",
+  "wikidata": "https://www.wikidata.org/wiki/Q75026516",
+  "identity": "Wikidata DOB == PDF DOB"
+ },
+ "275-ankit-dabas": {
+  "done": true,
+  "name": "Ankit Dabas",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "276-irfan-ul-haq": {
+  "done": true,
+  "name": "Irfan ul-Haq",
+  "verified": false,
+  "reason": "identity verified but no free image on Wikimedia Commons",
+  "wikipedia": "https://en.wikipedia.org/wiki/Irfan-ul-Haq",
+  "wikidata": "https://www.wikidata.org/wiki/Q109539312",
+  "identity": "Wikidata DOB == PDF DOB"
+ },
+ "277-jitender-pal": {
+  "done": true,
+  "name": "Jitender Pal",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "278-jonty-sidhu": {
+  "done": true,
+  "name": "Jonty Sidhu",
+  "verified": false,
+  "reason": "identity verified but no free image on Wikimedia Commons",
+  "wikipedia": "https://en.wikipedia.org/wiki/Jonty_Sidhu",
+  "wikidata": "https://www.wikidata.org/wiki/Q59656149",
+  "identity": "Wikidata DOB == PDF DOB"
+ },
+ "279-pavan-shankar": {
+  "done": true,
+  "name": "Pavan Shankar",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "280-rohan-rana": {
+  "done": true,
+  "name": "Rohan Rana",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "281-siddhant-bansal": {
+  "done": true,
+  "name": "Siddhant Bansal",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ },
+ "282-sumit-sharma": {
+  "done": true,
+  "name": "Sumit Sharma",
+  "verified": false,
+  "reason": "no Wikipedia article with matching DOB"
+ }
+}

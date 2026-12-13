@@ -1,0 +1,260 @@
+// Wire protocol between the browser and the room Durable Object.
+// Every inbound message is untrusted: parseClientMessage() rejects anything that is not exactly one of the
+// shapes below (unknown types, unknown fields, wrong types, oversized payloads). Game rules are then applied
+// by the server using shared/rules.ts — the shape being valid does NOT mean the action is allowed.
+
+import { ErrorCode, fail, ok, type Result } from './errors';
+import type { FranchiseCode } from './catalog';
+import type { RoomStage } from './lifecycle';
+import { PARTICIPANTS_PER_ROOM } from './rules';
+
+export const PROTOCOL_VERSION = 1;
+/** Largest inbound WebSocket text frame accepted, in characters. */
+export const MAX_CLIENT_MESSAGE_CHARS = 4096;
+export const PLAYING_XI_SIZE = 11;
+
+// ---------------------------------------------------------------- field formats
+
+/** Room ids avoid look-alike characters (no 0/O, 1/I/L). */
+export const ROOM_ID_ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+export const ROOM_ID_LENGTH = 6;
+const ROOM_ID_RE = new RegExp(`^[${ROOM_ID_ALPHABET}]{${ROOM_ID_LENGTH}}$`);
+/** Session token: 32 random bytes, base64url without padding = 43 characters. */
+const TOKEN_RE = /^[A-Za-z0-9_-]{43}$/;
+const PLAYER_ID_RE = /^[a-z0-9][a-z0-9-]{0,79}$/;
+const REQUEST_ID_RE = /^[A-Za-z0-9_-]{1,36}$/;
+// Control and invisible formatting characters are not allowed in names.
+const BAD_NAME_CHARS = /[\p{Cc}\p{Cf}\p{Zl}\p{Zp}]/u;
+
+export const PARTICIPANT_NAME_MAX = 24;
+export const AUCTION_NAME_MAX = 40;
+
+export const isRoomId = (v: unknown): v is string => typeof v === 'string' && ROOM_ID_RE.test(v);
+export const isSessionToken = (v: unknown): v is string => typeof v === 'string' && TOKEN_RE.test(v);
+export const isPlayerId = (v: unknown): v is string => typeof v === 'string' && PLAYER_ID_RE.test(v);
+
+/** Normalise a room id typed by a person: trims and upper-cases. Returns null if it still is not a valid id. */
+export function normaliseRoomId(v: unknown): string | null {
+  if (typeof v !== 'string') return null;
+  const s = v.trim().toUpperCase();
+  return isRoomId(s) ? s : null;
+}
+
+/** Trim, collapse inner whitespace, NFC-normalise and length-check a display name. */
+export function cleanName(v: unknown, max: number): Result<string> {
+  if (typeof v !== 'string') return fail(ErrorCode.INVALID_MESSAGE, 'Name must be text');
+  const s = v.normalize('NFC').replace(/\s+/g, ' ').trim();
+  if (s.length === 0) return fail(ErrorCode.INVALID_MESSAGE, 'Name cannot be empty');
+  if ([...s].length > max) return fail(ErrorCode.INVALID_MESSAGE, `Name must be at most ${max} characters`);
+  if (BAD_NAME_CHARS.test(s)) return fail(ErrorCode.INVALID_MESSAGE, 'Name contains characters that are not allowed');
+  return ok(s);
+}
+
+// ---------------------------------------------------------------- HTTP: create / join
+
+export interface CreateRoomRequest { auctionName: string; participantName: string }
+export interface JoinRoomRequest { participantName: string }
+/** Returned by create and join. The token is shown to nobody else and is stored in localStorage for this room only. */
+export interface SeatGrant { roomId: string; token: string; seat: number }
+
+export function parseCreateRoomRequest(body: unknown): Result<CreateRoomRequest> {
+  const o = exactObject(body, ['auctionName', 'participantName']);
+  if (!o.ok) return o;
+  const auctionName = cleanName(o.value.auctionName, AUCTION_NAME_MAX);
+  if (!auctionName.ok) return auctionName;
+  const participantName = cleanName(o.value.participantName, PARTICIPANT_NAME_MAX);
+  if (!participantName.ok) return participantName;
+  return ok({ auctionName: auctionName.value, participantName: participantName.value });
+}
+
+export function parseJoinRoomRequest(body: unknown): Result<JoinRoomRequest> {
+  const o = exactObject(body, ['participantName']);
+  if (!o.ok) return o;
+  const participantName = cleanName(o.value.participantName, PARTICIPANT_NAME_MAX);
+  if (!participantName.ok) return participantName;
+  return ok({ participantName: participantName.value });
+}
+
+// ---------------------------------------------------------------- client → server (WebSocket)
+
+interface Base { requestId?: string }
+
+export type ClientMessage =
+  /** Must be the first message on a socket. Authenticates the seat; nothing else is accepted before it. */
+  | (Base & { type: 'hello'; token: string; protocolVersion: number; datasetVersion: string })
+  | (Base & { type: 'ping' })
+  | (Base & { type: 'start_selection' })
+  | (Base & { type: 'select_number'; number: number })
+  | (Base & { type: 'start_auction' })
+  /** amountLakh is the next-bid amount the client displayed; the server rejects it if it is no longer current. */
+  | (Base & { type: 'bid'; playerId: string; amountLakh: number })
+  /** Host only, and only when the current player has no bids. */
+  | (Base & { type: 'advance'; playerId: string })
+  | (Base & { type: 'set_playing_xi'; playerIds: string[] });
+
+export type ClientMessageType = ClientMessage['type'];
+
+/** Allowed fields per message type, besides `type` and the optional `requestId`. */
+const CLIENT_FIELDS: Record<ClientMessageType, readonly string[]> = {
+  hello: ['token', 'protocolVersion', 'datasetVersion'],
+  ping: [],
+  start_selection: [],
+  select_number: ['number'],
+  start_auction: [],
+  bid: ['playerId', 'amountLakh'],
+  advance: ['playerId'],
+  set_playing_xi: ['playerIds'],
+};
+
+export const CLIENT_MESSAGE_TYPES = Object.keys(CLIENT_FIELDS) as ClientMessageType[];
+
+const isInt = (v: unknown): v is number => typeof v === 'number' && Number.isSafeInteger(v);
+
+/** Parse and validate one raw WebSocket frame. Binary frames are rejected. */
+export function parseClientMessage(raw: unknown): Result<ClientMessage> {
+  if (typeof raw !== 'string') return fail(ErrorCode.INVALID_MESSAGE, 'Messages must be JSON text');
+  if (raw.length > MAX_CLIENT_MESSAGE_CHARS) return fail(ErrorCode.MESSAGE_TOO_LARGE, 'Message too large');
+  let data: unknown;
+  try {
+    data = JSON.parse(raw);
+  } catch {
+    return fail(ErrorCode.INVALID_MESSAGE, 'Message is not valid JSON');
+  }
+  return validateClientMessage(data);
+}
+
+export function validateClientMessage(data: unknown): Result<ClientMessage> {
+  if (!isPlainObject(data)) return fail(ErrorCode.INVALID_MESSAGE, 'Message must be a JSON object');
+  const type = data.type;
+  if (typeof type !== 'string' || !Object.hasOwn(CLIENT_FIELDS, type)) {
+    return fail(ErrorCode.UNKNOWN_MESSAGE_TYPE, `Unknown message type ${JSON.stringify(type)}`.slice(0, 120));
+  }
+  const t = type as ClientMessageType;
+  const o = exactObject(data, ['type', 'requestId', ...CLIENT_FIELDS[t]]);
+  if (!o.ok) return o;
+  const m = o.value;
+  if (m.requestId !== undefined && !(typeof m.requestId === 'string' && REQUEST_ID_RE.test(m.requestId))) {
+    return bad('requestId must be 1–36 letters, digits, "-" or "_"');
+  }
+  const base: Base = m.requestId === undefined ? {} : { requestId: m.requestId as string };
+
+  switch (t) {
+    case 'hello':
+      if (!isSessionToken(m.token)) return fail(ErrorCode.INVALID_SESSION, 'Invalid session token');
+      if (!isInt(m.protocolVersion)) return bad('protocolVersion must be an integer');
+      if (typeof m.datasetVersion !== 'string' || m.datasetVersion.length === 0 || m.datasetVersion.length > 64) return bad('datasetVersion must be text');
+      return ok({ ...base, type: t, token: m.token, protocolVersion: m.protocolVersion, datasetVersion: m.datasetVersion });
+    case 'ping':
+    case 'start_selection':
+    case 'start_auction':
+      return ok({ ...base, type: t });
+    case 'select_number':
+      if (!isInt(m.number) || m.number < 1 || m.number > PARTICIPANTS_PER_ROOM) return bad(`number must be an integer from 1 to ${PARTICIPANTS_PER_ROOM}`);
+      return ok({ ...base, type: t, number: m.number });
+    case 'bid':
+      if (!isPlayerId(m.playerId)) return bad('playerId is invalid');
+      if (!isInt(m.amountLakh) || m.amountLakh <= 0) return bad('amountLakh must be a positive whole number of lakh');
+      return ok({ ...base, type: t, playerId: m.playerId, amountLakh: m.amountLakh });
+    case 'advance':
+      if (!isPlayerId(m.playerId)) return bad('playerId is invalid');
+      return ok({ ...base, type: t, playerId: m.playerId });
+    case 'set_playing_xi': {
+      const ids = m.playerIds;
+      if (!Array.isArray(ids) || ids.length > PLAYING_XI_SIZE) return fail(ErrorCode.INVALID_PLAYING_XI, `playerIds must be a list of at most ${PLAYING_XI_SIZE}`);
+      if (!ids.every(isPlayerId)) return fail(ErrorCode.INVALID_PLAYING_XI, 'playerIds contains an invalid id');
+      if (new Set(ids).size !== ids.length) return fail(ErrorCode.INVALID_PLAYING_XI, 'playerIds contains duplicates');
+      return ok({ ...base, type: t, playerIds: [...ids] });
+    }
+  }
+}
+
+// ---------------------------------------------------------------- server → client (WebSocket)
+
+export interface ParticipantView {
+  seat: number;
+  name: string;
+  connected: boolean;
+  isOriginalHost: boolean;
+  isHost: boolean;
+  luckyNumber: number | null;
+  franchise: FranchiseCode | null;
+}
+
+export interface PurchaseView { playerId: string; priceLakh: number }
+
+export interface FranchiseView {
+  code: FranchiseCode;
+  ownerSeat: number | null;
+  purseLakh: number;
+  squadCount: number;
+  overseasCount: number;
+  purchases: PurchaseView[];
+  playingXI: string[];
+}
+
+export interface LotView {
+  playerId: string;
+  highestBidLakh: number | null;
+  highestBidder: FranchiseCode | null;
+  nextBidLakh: number;
+  /** Server clock, epoch ms. Clients show a countdown but never decide the outcome. */
+  endsAt: number;
+}
+
+export interface RoomSnapshot {
+  roomId: string;
+  auctionName: string;
+  stage: RoomStage;
+  datasetVersion: string;
+  /** Increases by one with every change, so clients can ignore stale snapshots. */
+  revision: number;
+  participants: ParticipantView[];
+  franchises: FranchiseView[];
+  lot: LotView | null;
+  /** Position in this room's auction order and its length. */
+  lotIndex: number;
+  totalLots: number;
+  serverNow: number;
+}
+
+export type ServerMessage =
+  | { type: 'welcome'; seat: number; isOriginalHost: boolean; protocolVersion: number; datasetVersion: string }
+  | { type: 'snapshot'; snapshot: RoomSnapshot }
+  | { type: 'ack'; requestId: string }
+  | { type: 'error'; code: ErrorCode; message: string; requestId?: string }
+  | { type: 'pong'; serverNow: number };
+
+export const SERVER_MESSAGE_TYPES = ['welcome', 'snapshot', 'ack', 'error', 'pong'] as const satisfies readonly ServerMessage['type'][];
+
+export const encodeServerMessage = (m: ServerMessage): string => JSON.stringify(m);
+
+/** Light envelope check for the client. The server is trusted, so only the type is verified. */
+export function parseServerMessage(raw: unknown): Result<ServerMessage> {
+  if (typeof raw !== 'string') return bad('Server message must be text');
+  let data: unknown;
+  try {
+    data = JSON.parse(raw);
+  } catch {
+    return bad('Server message is not valid JSON');
+  }
+  if (!isPlainObject(data) || !(SERVER_MESSAGE_TYPES as readonly unknown[]).includes(data.type)) {
+    return fail(ErrorCode.UNKNOWN_MESSAGE_TYPE, 'Unknown server message type');
+  }
+  return ok(data as unknown as ServerMessage);
+}
+
+// ---------------------------------------------------------------- helpers
+
+function isPlainObject(v: unknown): v is Record<string, unknown> {
+  return typeof v === 'object' && v !== null && !Array.isArray(v) && Object.getPrototypeOf(v) === Object.prototype;
+}
+
+/** Object whose keys are all in `allowed`. Unknown keys are rejected rather than ignored. */
+function exactObject(v: unknown, allowed: readonly string[]): Result<Record<string, unknown>> {
+  if (!isPlainObject(v)) return bad('Expected a JSON object');
+  const extra = Object.keys(v).filter((k) => !allowed.includes(k));
+  if (extra.length) return bad(`Unexpected field(s): ${extra.slice(0, 5).join(', ')}`.slice(0, 160));
+  return ok(v);
+}
+
+const bad = <T = never>(message: string): Result<T> => fail(ErrorCode.INVALID_MESSAGE, message);

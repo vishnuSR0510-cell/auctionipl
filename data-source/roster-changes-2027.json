@@ -1,0 +1,32 @@
+{
+ "season": 2027,
+ "_readme": "Squad changes made AFTER the official retention list (trades, retirements). The retention PDF data in retentions.json is never edited; scripts/build_retention_data.py applies these changes on top of it to produce the current squads and purse adjustments. Money is INR lakh. Each change refers to a player by his retention-list id. Add new changes at the end, then re-run the build script and npm run validate.",
+ "changes": [
+  {
+   "id": "retirement-marco-jansen",
+   "type": "retirement",
+   "title": "Marco Jansen retires from the IPL",
+   "effectiveOn": "2026-11-30",
+   "recordedOn": "2026-12-09",
+   "playerId": "ret27-pbks-marco-jansen",
+   "name": "Marco Jansen",
+   "franchise": "PBKS",
+   "salaryLakh": 700,
+   "evidence": "News screenshot supplied by the project owner: South African all-rounder Marco Jansen announced his retirement from the IPL with immediate effect on 30 November 2026.",
+   "note": "Removed from the Punjab Kings squad; his ₹7 Cr salary goes back into the PBKS purse."
+  },
+  {
+   "id": "trade-pbks-gt-shedge-brar",
+   "type": "trade",
+   "title": "PBKS–GT trade: Suryansh Shedge ⇄ Gurnoor Brar",
+   "effectiveOn": null,
+   "recordedOn": "2026-12-09",
+   "moves": [
+    { "playerId": "ret27-pbks-suryansh-shedge", "name": "Suryansh Shedge", "from": "PBKS", "to": "GT", "oldSalaryLakh": 30, "newSalaryLakh": 100 },
+    { "playerId": "ret27-gt-gurnoor-singh-brar", "name": "Gurnoor Singh Brar", "from": "GT", "to": "PBKS", "oldSalaryLakh": 130, "newSalaryLakh": 130 }
+   ],
+   "evidence": "Official IPL (@iplt20) trade announcement post, screenshot supplied by the project owner: Suryansh Shedge moves to Gujarat Titans for a revised fee of INR 1 Crore; Gurnoor Brar joins Punjab Kings at his existing fee of INR 1.3 Crore.",
+   "note": "Each team's purse gets back the salary of the player it sends and pays the salary of the player it receives: GT +₹0.30 Cr, PBKS −₹1.00 Cr."
+  }
+ ]
+}

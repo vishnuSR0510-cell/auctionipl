@@ -1,0 +1,84 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Outfit', 'Inter', ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Light theme palette (single source for the hex values used across the app). */
+@theme {
+  --color-page: #F8FAFC;      /* main background */
+  --color-card: #FFFFFF;      /* card background */
+  --color-ink: #0F172A;       /* primary text */
+  --color-muted: #64748B;     /* secondary text */
+  --color-accent: #2563EB;    /* primary accent */
+  --color-accent-2: #0EA5E9;  /* secondary accent */
+  --color-line: #E2E8F0;      /* borders */
+  --color-thead: #F1F5F9;     /* table header background */
+}
+
+:root { color-scheme: light; }
+html, body { background: #F8FAFC; }
+body {
+  @apply font-sans antialiased;
+  color: #0F172A;
+}
+::selection { background: rgba(37, 99, 235, 0.18); }
+
+/* Standard card surface: white, light border, soft shadow. */
+.glass {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.06);
+}
+.pitch-lines {
+  background-image: repeating-linear-gradient(90deg, rgba(37,99,235,0.06) 0 1px, transparent 1px 64px);
+}
+
+@layer components {
+  .btn-primary { @apply inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-2 text-[13.5px] font-semibold text-white shadow-sm transition hover:bg-blue-700 disabled:opacity-40; }
+  .btn-secondary { @apply inline-flex items-center justify-center gap-2 rounded-xl bg-white px-4 py-2 text-[13.5px] font-semibold text-slate-800 ring-1 ring-slate-200 shadow-sm transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40; }
+  .btn-ghost { @apply inline-flex items-center justify-center gap-1.5 rounded-xl bg-white px-3 py-2 text-[13px] font-semibold text-slate-700 ring-1 ring-slate-200 transition hover:bg-blue-50 hover:text-blue-700 hover:ring-blue-200 disabled:cursor-not-allowed disabled:opacity-40; }
+}
+
+/* Light-theme defaults. In the base layer so any Tailwind utility on an element still wins. */
+@layer base {
+  tbody tr { transition: background-color 120ms; }
+  tbody tr:hover { background-color: #EFF6FF; }   /* light blue row hover */
+  input, select, textarea { color: #0F172A; }
+  input::placeholder { color: #94A3B8; }
+  select option { background: #FFFFFF; color: #0F172A; }
+}
+
+/* Presentation mode: hide navigation chrome, enlarge content for screen recording. */
+html[data-present='true'] .app-chrome { display: none !important; }
+html[data-present='true'] .main-area { margin-left: 0 !important; padding-top: 2rem; }
+html[data-present='true'] .main-area > div { max-width: 1800px; }
+html[data-present='true'] body { font-size: 17px; }
+
+input[type='number']::-webkit-inner-spin-button { opacity: 0.6; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 8px; border: 2px solid #F8FAFC; }
+::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+::-webkit-scrollbar-track { background: transparent; }
+
+/* Slim, quiet scrollbar for horizontal card strips (e.g. dashboard headliners). */
+.scroll-strip { scrollbar-width: thin; scrollbar-color: #E2E8F0 transparent; scroll-behavior: smooth; }
+.scroll-strip:hover { scrollbar-color: #CBD5E1 transparent; }
+.scroll-strip::-webkit-scrollbar { height: 6px; }
+.scroll-strip::-webkit-scrollbar-thumb { background: #E2E8F0; border: 0; border-radius: 999px; }
+.scroll-strip:hover::-webkit-scrollbar-thumb { background: #CBD5E1; }
+@media (prefers-reduced-motion: reduce) { .scroll-strip { scroll-behavior: auto; } }
+
+@media print {
+  @page { margin: 12mm; }
+  html, body { background: #fff !important; color: #111 !important; }
+  .app-chrome, .no-print, nav, aside { display: none !important; }
+  .main-area { margin: 0 !important; padding: 0 !important; }
+  .glass, article, table, .rounded-xl { background: #fff !important; color: #111 !important; border-color: #ccc !important; box-shadow: none !important; backdrop-filter: none !important; }
+  * { color: #111 !important; text-shadow: none !important; }
+  .print-grid { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 6px !important; }
+  article { break-inside: avoid; border: 1px solid #ccc !important; transform: none !important; }
+  thead { background: #eee !important; }
+}
