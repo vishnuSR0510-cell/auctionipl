@@ -5,3 +5,6 @@ dist
 .env
 .env.*
 .playwright-mcp/
+# Cloudflare local development data and generated runtime types (npm run typecheck:worker regenerates them)
+.wrangler/
+worker/worker-configuration.d.ts

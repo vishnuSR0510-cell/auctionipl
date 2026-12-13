@@ -92,12 +92,14 @@ describe('client messages — rejected input', () => {
 });
 
 describe('room ids and names', () => {
-  it('room ids use 6 unambiguous characters; typed ids are trimmed and upper-cased', () => {
-    expect(isRoomId('K7MPQ2')).toBe(true);
-    expect(isRoomId('K7MPQ0')).toBe(false); // 0 excluded
-    expect(isRoomId('K7MPQ')).toBe(false);
-    expect(normaliseRoomId('  k7mpq2 ')).toBe('K7MPQ2');
-    expect(normaliseRoomId('k7-mpq')).toBeNull();
+  it('room ids use 10 unambiguous characters; typed ids are trimmed and upper-cased', () => {
+    expect(isRoomId('K7MPQ2HXRA')).toBe(true);
+    expect(isRoomId('K7MPQ2HXR0')).toBe(false); // 0 excluded
+    expect(isRoomId('K7MPQ2HXRI')).toBe(false); // I excluded
+    expect(isRoomId('K7MPQ2HXR')).toBe(false); // too short
+    expect(isRoomId('K7MPQ2HXRAB')).toBe(false); // too long
+    expect(normaliseRoomId('  k7mpq2hxra ')).toBe('K7MPQ2HXRA');
+    expect(normaliseRoomId('k7-mpq2hxr')).toBeNull();
     expect(normaliseRoomId(123456)).toBeNull();
   });
 

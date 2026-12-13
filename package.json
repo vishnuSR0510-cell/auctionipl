@@ -10,7 +10,10 @@
     "validate": "node scripts/validate-data.mjs",
     "preview": "vite preview",
     "test": "vitest run",
-    "typecheck:shared": "tsc -p tsconfig.shared.json"
+    "typecheck:shared": "tsc -p tsconfig.shared.json",
+    "test:worker": "vitest run worker",
+    "dev:worker": "wrangler dev --local --persist-to .wrangler/dev-state",
+    "typecheck:worker": "wrangler types worker/worker-configuration.d.ts && tsc -p worker/tsconfig.json && tsc -p worker/test/tsconfig.json"
   },
   "dependencies": {
     "framer-motion": "^14.14.0",
@@ -31,6 +34,7 @@
     "tailwindcss": "^4.3.5",
     "typescript": "~7.0.2",
     "vite": "^8.4.0",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "wrangler": "4.172.1"
   }
 }
