@@ -1,7 +1,10 @@
 # Multiplayer Mini Auction — architecture, operations and deployment readiness
 
-Status: **ready for a deployment decision, not deployed.** Nothing in this repository is connected to a
-Cloudflare account. Local development is described in [MULTIPLAYER_LOCAL_DEV.md](MULTIPLAYER_LOCAL_DEV.md).
+Status: **deployment option A chosen** (one Worker serves the website from `dist/` and the API under `/api/*`;
+see `assets` in `wrangler.jsonc`). The repository holds no account id or secrets: `npx wrangler deploy` uses the
+account of whoever is logged in. The site runs in auction-only mode (`src/siteMode.ts`): every address opens the
+multiplayer auction and the analysis pages are hidden. Local development is described in
+[MULTIPLAYER_LOCAL_DEV.md](MULTIPLAYER_LOCAL_DEV.md).
 
 ## 1. What it is
 
@@ -167,7 +170,7 @@ What is enforced, and where it is tested:
   browser and Cloudflare. Durable Object request and storage usage per auction was not measured against Cloudflare
   billing; check the current Workers Free plan quotas before a public launch.
 
-## 9. Deployment options (decision needed)
+## 9. Deployment options (option A chosen)
 
 The client calls `/api/…` on **its own origin**, and the Worker refuses cross-origin browser requests. So the site and
 the Worker must share an origin. Options:
@@ -183,7 +186,7 @@ the Worker must share an origin. Options:
 1. `git checkout main && git pull`; confirm the commit to deploy.
 2. From `C:\…` (uppercase drive): `npm ci`, `npm test`, `npm run typecheck:shared`, `npm run typecheck:worker`,
    `npm run typecheck:multiplayer`, `npm run build`, `npm run validate`, `npm run lint`.
-3. Choose a deployment option (§9). For option A, add the `assets` block and re-run the checks.
+3. Option A is configured (`assets` block in `wrangler.jsonc`); `npm run build` must run before deploying.
 4. Confirm `wrangler.jsonc` has **no** `vars` / `DEV_*` entries and no secrets; `npx wrangler deploy --dry-run`
    (no account access needed) to see the bundle and bindings.
 5. `npx wrangler login` (interactive, by the account owner), then `npx wrangler deploy`.

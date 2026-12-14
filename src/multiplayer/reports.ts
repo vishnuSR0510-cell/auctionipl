@@ -4,6 +4,7 @@
 import { catalogPlayer, FRANCHISE_CODES, type FranchiseCode } from '../../shared/catalog';
 import type { HistoryResponse, RoomSnapshot } from '../../shared/protocol';
 import { MAX_SQUAD } from '../../shared/rules';
+import { TAG_LABEL } from '../lib/dreamXi';
 import { priceLabel, ROLE_LABEL } from '../lib/format';
 import { Report, type Column, type PdfImage } from './pdf';
 import { auctionPlayer, franchiseName, ownerOf, squadOf, teamStats, type SquadPlayer } from './roomModel';
@@ -56,11 +57,17 @@ export function playingXIReport(input: ReportInput, code: FranchiseCode): Report
   const r = new Report(title, subtitle(s), input.logos?.[code]);
   teamHeader(r, s, code);
   const squad = squadOf(s, code);
-  const xiIds = s.franchises.find((f) => f.code === code)?.playingXI ?? [];
-  const xi = xiIds.map((id) => squad.find((p) => p.id === id)).filter((p): p is SquadPlayer => !!p);
+  const view = s.franchises.find((f) => f.code === code);
+  const xi = (view?.playingXI ?? []).flatMap((id, i) => {
+    const p = squad.find((x) => x.id === id);
+    if (!p) return [];
+    const tag = view?.xiRoles?.[i] ?? null;
+    const leader = id === view?.captain ? ' (C)' : id === view?.viceCaptain ? ' (VC)' : '';
+    return [{ ...p, name: `${p.name}${leader}`, role: tag ? TAG_LABEL[tag] : p.role }];
+  });
   r.heading(`Playing XI (${xi.length} of 11 picked, ${xi.filter((p) => p.isOverseas).length} overseas)`);
   r.table(squadColumns, numbered(xi), { empty: 'The owner has not picked a Playing XI yet.' });
-  r.paragraph('R = retained player, NEW = bought in this auction. Roles and nationalities that the official retention list does not give are shown as "Not listed".');
+  r.paragraph('C = captain, VC = vice-captain. R = retained player, NEW = bought in this auction. Role is the one the owner set for the XI, otherwise the auction list role. Roles and nationalities that the official retention list does not give are shown as "Not listed".');
   return { filename: `ipl2027-${s.roomId}-${code.toLowerCase()}-playing-xi.pdf`, title, bytes: r.toBytes(input.generatedAt ?? new Date()) };
 }
 

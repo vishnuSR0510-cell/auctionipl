@@ -6,7 +6,7 @@ import { fnv1a32 } from '../shared/datasetVersion';
 import { ErrorCode } from '../shared/errors';
 import { checkTeamCanBuy, MAX_OVERSEAS, MAX_SQUAD, nextBidLakh, standingProblems } from '../shared/rules';
 import {
-  advance, buildFinalResult, nextDueAt, pauseClock, placeBid, resumeClock, selectNumber, setPlayingXI, squadIds, startAuction, tick, toHistoryLot,
+  advance, buildFinalResult, hold, nextDueAt, pauseClock, placeBid, resume, resumeClock, selectNumber, setPlayingXI, squadIds, startAuction, tick, toHistoryLot,
   type Change,
 } from './auctionState';
 import {
@@ -383,6 +383,71 @@ describe('the auction clock and results', () => {
   });
 });
 
+// ======================================================================== Host hold / resume
+describe('hold and resume', () => {
+  it('only the host can hold; the clock freezes with the time left and bids, passes and ticks are refused', () => {
+    const room = auctionRoom();
+    expect(code(hold(room, 2, ALL, NOW + 5_000))).toBe(ErrorCode.NOT_HOST);
+    const held = unwrap(hold(room, 1, ALL, NOW + 5_000));
+    expect(held.auction!.held).toBe(true);
+    expect(lotOf(held)).toMatchObject({ status: 'open', endsAt: null, pausedRemainingMs: 15_000 });
+    expect(toSnapshot(held, ALL, NOW + 5_000, 282)).toMatchObject({ held: true, lot: { status: 'paused', remainingMs: 15_000 } });
+    expect(code(hold(held, 1, ALL, NOW + 6_000))).toBe(ErrorCode.AUCTION_ON_HOLD);
+    const lot = lotOf(held);
+    const bidder = eligible(held, lot.basePriceLakh)!;
+    expect(code(placeBid(held, seatOf(held, bidder), lot.playerId, lot.basePriceLakh, NOW + 6_000))).toBe(ErrorCode.AUCTION_ON_HOLD);
+    expect(code(advance(held, 1, ALL, lot.playerId, NOW + 6_000))).toBe(ErrorCode.AUCTION_ON_HOLD);
+    expect(tick(held, NOW + 999_000, true)).toBeNull();
+    expect(nextDueAt(held)).toBeNull();
+    // A participant rejoining does not restart a held clock.
+    expect(resumeClock(held, NOW + 7_000)).toBeNull();
+  });
+
+  it('resume restarts the clock with the time left (at least the grace period) and bidding works again', () => {
+    const room = auctionRoom();
+    const held = unwrap(hold(room, 1, ALL, NOW + 5_000));
+    expect(code(resume(held, 2, ALL, NOW + 60_000))).toBe(ErrorCode.NOT_HOST);
+    const back = unwrap(resume(held, 1, ALL, NOW + 60_000));
+    expect(back.auction!.held).toBe(false);
+    expect(lotOf(back)).toMatchObject({ endsAt: NOW + 75_000, pausedRemainingMs: null });
+    expect(code(resume(back, 1, ALL, NOW + 60_001))).toBe(ErrorCode.INVALID_TRANSITION);
+    const late = unwrap(hold(room, 1, ALL, NOW + 19_000)); // 1 s left → grace 5 s
+    expect(lotOf(unwrap(resume(late, 1, ALL, NOW + 30_000))).endsAt).toBe(NOW + 35_000);
+    const lot = lotOf(back);
+    const bidder = eligible(back, lot.basePriceLakh)!;
+    expect(code(placeBid(back, seatOf(back, bidder), lot.playerId, lot.basePriceLakh, NOW + 60_001))).toBe('OK');
+  });
+
+  it('a hold during the result pause keeps the next player closed until resume', () => {
+    const room = auctionRoom();
+    const closed = tick(room, NOW + 20_000, true)!.room; // unsold, next opens at +24 s
+    expect(lotOf(closed).status).toBe('unsold');
+    const held = unwrap(hold(closed, 1, ALL, NOW + 21_000));
+    expect(tick(held, NOW + 50_000, true)).toBeNull();
+    expect(lotOf(held).index).toBe(0);
+    const back = unwrap(resume(held, 1, ALL, NOW + 50_000));
+    expect(lotOf(back)).toMatchObject({ index: 1, status: 'open', endsAt: NOW + 70_000 });
+  });
+
+  it('cannot hold outside the auction', () => {
+    expect(code(hold(allocatedRoom(), 1, ALL, NOW))).toBe(ErrorCode.WRONG_STAGE);
+  });
+});
+
+// ======================================================================== All squads full
+describe('when every squad is full', () => {
+  it('the clock result closes the auction: every remaining player is unsold and the room is completed', () => {
+    const room = auctionRoom();
+    const full: StoredRoom = { ...room, auction: { ...room.auction!, teams: room.auction!.teams.map((t) => ({ ...t, squadCount: MAX_SQUAD })) } };
+    const closed = tick(full, NOW + 20_000, true)!;
+    const done = tick(closed.room, NOW + 24_000, true)!;
+    expect(done.room.stage).toBe('completed');
+    expect(done.final).not.toBeNull();
+    expect(done.room.auction!.results).toHaveLength(282);
+    expect(toSnapshot(done.room, ALL, NOW + 24_000, 282).stage).toBe('completed');
+  });
+});
+
 // ======================================================================== Full auction, invariants after every lot
 describe('a complete auction', () => {
   it('processes all 282 players exactly once, keeps every squad and purse legal, and produces a fixed final result', () => {
@@ -483,6 +548,28 @@ describe('Playing XI', () => {
     expect(code(setPlayingXI(room, 3, [room.auction!.order[0]], NOW))).toBe(ErrorCode.INVALID_PLAYING_XI); // not bought
     expect(code(setPlayingXI(room, 99, [], NOW))).toBe(ErrorCode.NOT_YOUR_FRANCHISE);
     expect(code(setPlayingXI(allocatedRoom(), 3, [], NOW))).toBe(ErrorCode.WRONG_STAGE);
+  });
+
+  it('stores captain, vice-captain and a role per position, shown to everyone', () => {
+    const room = auctionRoom();
+    const xi = ownSquad(room, 3).slice(0, 4);
+    const roles = ['BAT', 'WK', null, 'PACE'] as const;
+    const r = unwrap(setPlayingXI(room, 3, xi, NOW + 1, { captainId: xi[1], viceCaptainId: xi[3], roles: [...roles] }));
+    const view = toSnapshot(r, ALL, NOW, 282).franchises.find((f) => f.code === franchiseOf(r, 3))!;
+    expect(view).toMatchObject({ playingXI: xi, captain: xi[1], viceCaptain: xi[3], xiRoles: [...roles] });
+    // Saving without extras clears them.
+    const plain = toSnapshot(unwrap(setPlayingXI(r, 3, xi, NOW + 2)), ALL, NOW, 282).franchises.find((f) => f.code === franchiseOf(r, 3))!;
+    expect(plain).toMatchObject({ captain: null, viceCaptain: null, xiRoles: [null, null, null, null] });
+  });
+
+  it('rejects a captain or vice-captain outside the XI, the same player for both, and a role list of the wrong length', () => {
+    const room = auctionRoom();
+    const squad = ownSquad(room, 3);
+    const xi = squad.slice(0, 3);
+    expect(code(setPlayingXI(room, 3, xi, NOW, { captainId: squad[5] }))).toBe(ErrorCode.INVALID_PLAYING_XI);
+    expect(code(setPlayingXI(room, 3, xi, NOW, { viceCaptainId: squad[5] }))).toBe(ErrorCode.INVALID_PLAYING_XI);
+    expect(code(setPlayingXI(room, 3, xi, NOW, { captainId: xi[0], viceCaptainId: xi[0] }))).toBe(ErrorCode.INVALID_PLAYING_XI);
+    expect(code(setPlayingXI(room, 3, xi, NOW, { roles: ['BAT'] }))).toBe(ErrorCode.INVALID_PLAYING_XI);
   });
 
   it('a purchased player becomes selectable for the buyer only', () => {

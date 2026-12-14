@@ -4,6 +4,7 @@
 // what the Vite dev proxy gives the browser.
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import type { SeatGrant } from '../../shared/protocol';
+import { AUCTION_ONLY } from '../../src/siteMode';
 import { RoomApi } from '../../src/multiplayer/api';
 import { connect, newPersistDir, removeDir, startLocalWorker, type LocalWorker, type TestClient } from '../../worker/test/harness';
 import { RoomConnection, roomSocketUrl } from '../../src/multiplayer/connection';
@@ -67,13 +68,19 @@ const summary = async (roomId: string) => { const s = await api.getRoom(roomId);
 
 // ====================================================================== landing page
 describe('multiplayer landing page', () => {
-  it('offers create and join, and a way back to the analysis site', async () => {
+  it('offers create and join; a way back to the analysis site only when the full site is on', async () => {
     const r = await show('/multiplayer');
     expect(text(r.container)).toContain('IPL 2027 Mini Auction Hub');
     const links = [...r.container.querySelectorAll('a')].map((a) => text(a));
-    expect(links).toEqual(expect.arrayContaining(['Create Auction Room', 'Join Auction Room', 'Back to analysis site']));
-    await click([...r.container.querySelectorAll('a')].find((a) => text(a) === 'Back to analysis site')!);
-    expect(byTestId(r.container, 'outside-multiplayer')).not.toBeNull();
+    expect(links).toEqual(expect.arrayContaining(['Create Auction Room', 'Join Auction Room']));
+    const back = [...r.container.querySelectorAll('a')].find((a) => text(a) === 'Back to analysis site');
+    if (AUCTION_ONLY) {
+      expect(back).toBeUndefined();
+      expect([...r.container.querySelectorAll('a')].every((a) => (a.getAttribute('href') ?? '').startsWith('/multiplayer'))).toBe(true);
+    } else {
+      await click(back!);
+      expect(byTestId(r.container, 'outside-multiplayer')).not.toBeNull();
+    }
   });
 });
 

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState, type ReactNode } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { Check, Copy, Crown, Link2, Loader2, LogOut, PlayCircle, RefreshCw, Share2, ShieldCheck, Users } from 'lucide-react';
 import { normaliseRoomId, type RoomSnapshot } from '../../../shared/protocol';
@@ -8,6 +8,10 @@ import { useRoomConnection } from '../../multiplayer/useRoomConnection';
 import { useMultiplayer } from './services';
 import RoomStage from './RoomStage';
 import { Card, ConnectionBadge, Notice } from './ui';
+
+// Development only: "Add 9 Demo Participants". `import.meta.env.DEV` is false in `npm run build`, so the bundler
+// drops this import and the panel (with src/multiplayer/demoParticipants.ts) never reaches production.
+const DemoParticipantsPanel = import.meta.env.DEV ? lazy(() => import('./DemoParticipantsPanel')) : null;
 
 // ====================================================================== page (wiring)
 
@@ -74,12 +78,19 @@ function LobbyScreen({ roomId, token, state, connection, onForget }: { roomId: s
     return <EndedPanel roomId={roomId} state={state} onRetry={() => connection?.retryNow()} onForget={() => { onForget(); navigate(`/multiplayer/join/${roomId}`); }} />;
   }
 
+  const withDemoPanel = (page: ReactNode) => !DemoParticipantsPanel ? page : (
+    <div className="space-y-6">
+      {page}
+      <Suspense fallback={null}><DemoParticipantsPanel roomId={roomId} snapshot={state.snapshot} seat={state.seat} /></Suspense>
+    </div>
+  );
+
   // After the lobby closes, the room moves through numbers → franchises → auction → results (Stages 4–7).
   if (state.snapshot && state.snapshot.stage !== 'waiting') {
-    return <RoomStage roomId={roomId} token={token} state={state} connection={connection} onLeave={leave} />;
+    return withDemoPanel(<RoomStage roomId={roomId} token={token} state={state} connection={connection} onLeave={leave} />);
   }
 
-  return (
+  return withDemoPanel(
     <LobbyView
       roomId={roomId}
       snapshot={state.snapshot}
@@ -90,7 +101,7 @@ function LobbyScreen({ roomId, token, state, connection, onForget }: { roomId: s
       onStart={start}
       onLeave={leave}
       onRetry={() => connection?.retryNow()}
-    />
+    />,
   );
 }
 

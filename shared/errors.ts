@@ -48,6 +48,8 @@ export const ErrorCode = {
 
   // Abuse protection
   RATE_LIMITED: 'RATE_LIMITED',
+  /** The host has put the auction on hold: no bids or passes until it resumes. */
+  AUCTION_ON_HOLD: 'AUCTION_ON_HOLD',
 
   // Team management
   NOT_YOUR_FRANCHISE: 'NOT_YOUR_FRANCHISE',

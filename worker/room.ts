@@ -19,7 +19,7 @@ import {
   type ClientMessage, type FinalResult, type HistoryLot, type HistoryResponse, type RoomSummary, type SeatGrant, type ServerMessage,
 } from '../shared/protocol';
 import {
-  advance, nextDueAt, pauseClock, placeBid, resumeClock, selectNumber, setPlayingXI, startAuction, tick, toHistoryLot,
+  advance, hold, nextDueAt, pauseClock, placeBid, resume, resumeClock, selectNumber, setPlayingXI, startAuction, tick, toHistoryLot,
   type Change,
 } from './auctionState';
 import { generateSessionToken, hashToken } from './crypto';
@@ -226,8 +226,14 @@ export class RoomDurableObject extends DurableObject<Env> {
       case 'advance':
         r = advance(room, seat, connected, msg.playerId, now);
         break;
+      case 'hold':
+        r = hold(room, seat, connected, now);
+        break;
+      case 'resume':
+        r = resume(room, seat, connected, now);
+        break;
       case 'set_playing_xi':
-        r = setPlayingXI(room, seat, msg.playerIds, now);
+        r = setPlayingXI(room, seat, msg.playerIds, now, { captainId: msg.captainId, viceCaptainId: msg.viceCaptainId, roles: msg.roles });
         break;
     }
     if (!r.ok) {
