@@ -135,3 +135,14 @@ describe('server messages', () => {
     expect(code(parseServerMessage('nope'))).toBe(ErrorCode.INVALID_MESSAGE);
   });
 });
+
+describe('requestIdOf', () => {
+  it('reads a well-formed requestId from a rejected frame, and nothing else', async () => {
+    const { requestIdOf } = await import('./protocol');
+    expect(requestIdOf(JSON.stringify({ type: 'bid', requestId: 'r7', franchise: 'MI' }))).toBe('r7');
+    expect(requestIdOf(JSON.stringify({ type: 'bid', requestId: 'bad id!' }))).toBeUndefined();
+    expect(requestIdOf('{nope')).toBeUndefined();
+    expect(requestIdOf(JSON.stringify([{ requestId: 'r1' }]))).toBeUndefined();
+    expect(requestIdOf(new ArrayBuffer(2))).toBeUndefined();
+  });
+});

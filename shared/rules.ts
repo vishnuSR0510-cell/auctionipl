@@ -14,6 +14,13 @@ export const MAX_OVERSEAS = 8;
 export const MIN_BASE_PRICE_LAKH = 30;
 /** Seconds on the clock when a lot opens and after every accepted bid. */
 export const BID_TIMER_SECONDS = 20;
+/** Seconds a sold/unsold result stays on screen before the next player comes up (the host can skip it). */
+export const RESULT_PAUSE_SECONDS = 4;
+/**
+ * The clock stops while nobody in the room is connected. When someone reconnects, the lot continues with the
+ * time that was left, but never less than this many seconds, so it cannot close the instant people return.
+ */
+export const RESUME_GRACE_SECONDS = 5;
 
 /** The country value that counts as domestic. Every other country (associate nations included) is overseas. */
 export const DOMESTIC_COUNTRY = 'India';

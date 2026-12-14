@@ -11,7 +11,8 @@ function snapshot(n: number, over: Partial<RoomSnapshot> = {}, connected: number
   }));
   return {
     roomId: 'K7MPQ2HXRA', auctionName: 'Test', stage: 'waiting', datasetVersion: 'v', createdAt: 1, capacity: 10, originalHostSeat: 1, hostSeat,
-    revision: 1, participants, franchises: [], lot: null, lotIndex: 0, totalLots: 282, serverNow: 1, ...over,
+    revision: 1, participants, allocation: null, allocatedAt: null, franchises: [], lot: null, lotIndex: 0, totalLots: 282,
+    resolvedLots: 0, recentResults: [], unsold: [], timing: null, completedAt: null, serverNow: 1, ...over,
   };
 }
 

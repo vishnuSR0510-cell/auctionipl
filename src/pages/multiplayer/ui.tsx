@@ -2,7 +2,7 @@
 // (.glass cards, .btn-primary/.btn-secondary/.btn-ghost) and palette, nothing new.
 
 import type { ReactNode } from 'react';
-import { AlertTriangle, CheckCircle2, Info } from 'lucide-react';
+import { AlertTriangle, CheckCircle2, Info, Loader2, Wifi, WifiOff } from 'lucide-react';
 
 export function Card({ children, className = '' }: { children: ReactNode; className?: string }) {
   return <section className={`glass rounded-2xl p-5 sm:p-6 ${className}`}>{children}</section>;
@@ -42,5 +42,15 @@ export function Notice({ tone, title, children, testId }: { tone: 'info' | 'erro
         {children && <div className={title ? 'mt-0.5' : ''}>{children}</div>}
       </div>
     </div>
+  );
+}
+
+export function ConnectionBadge({ label, tone }: { label: string; tone: 'ok' | 'wait' | 'bad' }) {
+  const styles = { ok: 'bg-emerald-50 text-emerald-700 ring-emerald-200', wait: 'bg-blue-50 text-blue-700 ring-blue-200', bad: 'bg-amber-50 text-amber-800 ring-amber-200' }[tone];
+  const Icon = tone === 'ok' ? Wifi : tone === 'wait' ? Loader2 : WifiOff;
+  return (
+    <span role="status" aria-live="polite" data-testid="connection-status" className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[12.5px] font-semibold ring-1 ${styles}`}>
+      <Icon className={`h-3.5 w-3.5 ${tone === 'wait' ? 'animate-spin' : ''}`} aria-hidden />{label}
+    </span>
   );
 }

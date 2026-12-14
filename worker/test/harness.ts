@@ -20,10 +20,17 @@ export interface LocalWorker {
 export const newPersistDir = () => mkdtempSync(join(tmpdir(), 'ipl-auction-test-'));
 export const removeDir = (dir: string) => rmSync(dir, { recursive: true, force: true });
 
-/** `port` 0 picks a free port; pass a previous worker's port to restart on the same address (reconnection tests). */
-export async function startLocalWorker(persistDir: string, port = 0): Promise<LocalWorker> {
+/** Short auction clock for tests (the room reads these test-only DEV_* variables; production uses 20 s lots). */
+export const FAST_CLOCK = { DEV_LOT_TIMER_MS: '600', DEV_RESULT_PAUSE_MS: '150', DEV_RESUME_GRACE_MS: '400' } as const;
+
+/**
+ * `port` 0 picks a free port; pass a previous worker's port to restart on the same address (reconnection tests).
+ * `vars` become plain-text environment variables of this local Worker only.
+ */
+export async function startLocalWorker(persistDir: string, port = 0, vars: Record<string, string> = {}): Promise<LocalWorker> {
   const worker = await unstable_startWorker({
     config: 'wrangler.jsonc',
+    bindings: Object.fromEntries(Object.entries(vars).map(([k, value]) => [k, { type: 'plain_text' as const, value }])),
     dev: {
       server: { hostname: '127.0.0.1', port },
       inspector: false,

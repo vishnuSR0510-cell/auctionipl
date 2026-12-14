@@ -8,7 +8,8 @@ import type { FranchiseCode } from './catalog';
 import type { RoomStage } from './lifecycle';
 import { PARTICIPANTS_PER_ROOM } from './rules';
 
-export const PROTOCOL_VERSION = 1;
+/** 2: Stage 4–7 room state (lucky numbers, allocation, live lot, teams, results). Clients on 1 are asked to reload. */
+export const PROTOCOL_VERSION = 2;
 /** Largest inbound WebSocket text frame accepted, in characters. */
 export const MAX_CLIENT_MESSAGE_CHARS = 4096;
 export const PLAYING_XI_SIZE = 11;
@@ -124,6 +125,21 @@ export function parseClientMessage(raw: unknown): Result<ClientMessage> {
   return validateClientMessage(data);
 }
 
+/**
+ * The requestId of a frame that failed validation, if one can be read safely, so the error can still be matched
+ * to its request. Only a well-formed id from a small JSON object is returned.
+ */
+export function requestIdOf(raw: unknown): string | undefined {
+  if (typeof raw !== 'string' || raw.length > MAX_CLIENT_MESSAGE_CHARS) return undefined;
+  try {
+    const data: unknown = JSON.parse(raw);
+    if (!isPlainObject(data)) return undefined;
+    return typeof data.requestId === 'string' && REQUEST_ID_RE.test(data.requestId) ? data.requestId : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 export function validateClientMessage(data: unknown): Result<ClientMessage> {
   if (!isPlainObject(data)) return fail(ErrorCode.INVALID_MESSAGE, 'Message must be a JSON object');
   const type = data.type;
@@ -181,26 +197,64 @@ export interface ParticipantView {
   franchise: FranchiseCode | null;
 }
 
-export interface PurchaseView { playerId: string; priceLakh: number }
+export interface PurchaseView { playerId: string; priceLakh: number; lotIndex: number }
 
 export interface FranchiseView {
   code: FranchiseCode;
   ownerSeat: number | null;
   purseLakh: number;
+  /** Retained players included. */
   squadCount: number;
   overseasCount: number;
+  /** Players bought in this room, in the order they were sold. Retained players come from the catalogue. */
   purchases: PurchaseView[];
   playingXI: string[];
 }
 
+export type LotStatus = 'open' | 'paused' | 'sold' | 'unsold';
+/** Why a lot closed: its timer ran out, the host passed it with no bids, or no franchise could legally bid. */
+export type ResolveReason = 'timer' | 'host' | 'no-eligible-bidder';
+
+export interface BidView { franchise: FranchiseCode; amountLakh: number; at: number }
+
 export interface LotView {
+  /** Position in this room's auction order (0-based). */
+  index: number;
   playerId: string;
+  basePriceLakh: number;
+  status: LotStatus;
   highestBidLakh: number | null;
   highestBidder: FranchiseCode | null;
+  /** The only amount the server will accept as the next bid. */
   nextBidLakh: number;
-  /** Server clock, epoch ms. Clients show a countdown but never decide the outcome. */
-  endsAt: number;
+  /** Server clock, epoch ms, while the clock runs. Clients show a countdown but never decide the outcome. */
+  endsAt: number | null;
+  /** Paused lots only: time that was left when the clock stopped. */
+  remainingMs: number | null;
+  openedAt: number;
+  /** Most recent accepted bids on this lot, oldest first (at most LOT_BIDS_IN_SNAPSHOT). */
+  bids: BidView[];
+  bidCount: number;
+  resolvedAt: number | null;
+  /** Sold/unsold lots: when the next player comes up. */
+  nextAt: number | null;
+  reason: ResolveReason | null;
 }
+
+export interface LotResultView {
+  index: number;
+  playerId: string;
+  outcome: 'sold' | 'unsold';
+  franchise: FranchiseCode | null;
+  priceLakh: number | null;
+  bidCount: number;
+  reason: ResolveReason;
+  resolvedAt: number;
+}
+
+/** How many of the current lot's bids, and of the latest results, a snapshot carries. The full record is in the history. */
+export const LOT_BIDS_IN_SNAPSHOT = 12;
+export const RECENT_RESULTS_IN_SNAPSHOT = 8;
 
 export interface RoomSnapshot {
   roomId: string;
@@ -218,12 +272,74 @@ export interface RoomSnapshot {
   /** Increases by one with every change, so clients can ignore stale snapshots. */
   revision: number;
   participants: ParticipantView[];
+  /** allocation[n - 1] is the franchise behind lucky number n; null until all ten numbers are taken. */
+  allocation: FranchiseCode[] | null;
+  allocatedAt: number | null;
+  /** Empty until the franchises are allocated. */
   franchises: FranchiseView[];
   lot: LotView | null;
   /** Position in this room's auction order and its length. */
   lotIndex: number;
   totalLots: number;
+  /** Lots already sold or unsold. */
+  resolvedLots: number;
+  /** Latest results, newest first. */
+  recentResults: LotResultView[];
+  /** Every unsold player so far, in auction order. */
+  unsold: string[];
+  /** Clock settings this room's auction runs with (ms); null before the auction starts. */
+  timing: { lotMs: number; pauseMs: number } | null;
+  completedAt: number | null;
   serverNow: number;
+}
+
+// ---------------------------------------------------------------- HTTP: history and final result
+
+/** One lot as recorded by the server: every accepted bid, in order, and the outcome. */
+export interface HistoryLot {
+  index: number;
+  playerId: string;
+  basePriceLakh: number;
+  openedAt: number;
+  bids: BidView[];
+  outcome: 'sold' | 'unsold';
+  franchise: FranchiseCode | null;
+  priceLakh: number | null;
+  reason: ResolveReason;
+  resolvedAt: number;
+}
+
+export interface FinalTeam {
+  code: FranchiseCode;
+  ownerSeat: number | null;
+  ownerName: string | null;
+  purseLakh: number;
+  spentLakh: number;
+  squadCount: number;
+  overseasCount: number;
+  purchases: PurchaseView[];
+}
+
+/** Written once when the auction completes and never changed afterwards. */
+export interface FinalResult {
+  roomId: string;
+  auctionName: string;
+  datasetVersion: string;
+  completedAt: number;
+  teams: FinalTeam[];
+  unsold: string[];
+  soldCount: number;
+  unsoldCount: number;
+  /** FNV-1a fingerprint of the fields above; detects accidental change, not tampering. */
+  fingerprint: string;
+}
+
+/** GET /api/rooms/:id/history (participants only: Authorization: Bearer <token>). */
+export interface HistoryResponse {
+  roomId: string;
+  stage: RoomStage;
+  lots: HistoryLot[];
+  final: FinalResult | null;
 }
 
 export type ServerMessage =

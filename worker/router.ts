@@ -4,12 +4,13 @@
 //   GET  /api/rooms/:roomId                                          → 200 RoomSummary
 //   POST /api/rooms/:roomId/join  { participantName }                → 201 { roomId, token, seat }
 //   GET  /api/rooms/:roomId/ws    (WebSocket upgrade; authenticate with a "hello" message)
+//   GET  /api/rooms/:roomId/history  Authorization: Bearer <token>  → 200 HistoryResponse (participants only)
 //
 // Room ids are validated here, before any Durable Object is addressed, so junk ids never reach storage.
 
 import { ErrorCode, type ErrorCode as Code, type Result } from '../shared/errors';
-import { normaliseRoomId, parseCreateRoomRequest, parseJoinRoomRequest } from '../shared/protocol';
-import { generateRoomId } from './crypto';
+import { isSessionToken, normaliseRoomId, parseCreateRoomRequest, parseJoinRoomRequest } from '../shared/protocol';
+import { generateRoomId, hashToken } from './crypto';
 
 /** Largest accepted JSON request body, in bytes. Names are short; anything bigger is not a real request. */
 export const MAX_BODY_BYTES = 2048;
@@ -22,7 +23,14 @@ const STATUS: Partial<Record<Code, number>> = {
   [ErrorCode.ROOM_FULL]: 409,
   [ErrorCode.ROOM_NOT_JOINABLE]: 409,
   [ErrorCode.NAME_TAKEN]: 409,
+  [ErrorCode.INVALID_SESSION]: 401,
 };
+
+/** Session token from "Authorization: Bearer <token>". Tokens never travel in URLs. */
+function bearerToken(request: Request): string | null {
+  const m = /^Bearer ([A-Za-z0-9_-]+)$/.exec(request.headers.get('Authorization') ?? '');
+  return m && isSessionToken(m[1]) ? m[1] : null;
+}
 
 const SECURITY_HEADERS = {
   'Cache-Control': 'no-store',
@@ -106,6 +114,14 @@ export async function handleRequest(request: Request, env: Env): Promise<Respons
     const req = parseJoinRoomRequest(body.value);
     if (!req.ok) return fromResult(req);
     return fromResult(await stub.join(req.value.participantName), 201);
+  }
+
+  // GET /api/rooms/:id/history
+  if (parts.length === 4 && parts[3] === 'history') {
+    if (request.method !== 'GET') return errorResponse(ErrorCode.INVALID_MESSAGE, 'Method not allowed', 405);
+    const token = bearerToken(request);
+    if (!token) return errorResponse(ErrorCode.INVALID_SESSION, 'Send your session token as "Authorization: Bearer <token>"', 401);
+    return fromResult(await stub.history(await hashToken(token)));
   }
 
   // GET /api/rooms/:id/ws

@@ -44,6 +44,11 @@ export interface ConnectionState {
   endReason: EndReason | null;
   /** Most recent server error not tied to a request (or the reason the session ended). */
   lastError: ServerError | null;
+  /**
+   * Server clock minus this browser's clock (ms), measured on each snapshot and pong. Countdowns use
+   * `deadline - (Date.now() + clockOffsetMs)`, so a wrong local clock cannot shift the auction timer.
+   */
+  clockOffsetMs: number;
 }
 
 export type RequestResult = { ok: true } | { ok: false; error: ServerError | { code: 'CONNECTION_LOST' | 'TIMEOUT'; message: string } };
@@ -71,7 +76,7 @@ export interface RoomConnectionOptions {
 }
 
 const INITIAL: ConnectionState = {
-  phase: 'idle', snapshot: null, seat: null, isOriginalHost: false, attempt: 0, retryAt: null, endReason: null, lastError: null,
+  phase: 'idle', snapshot: null, seat: null, isOriginalHost: false, attempt: 0, retryAt: null, endReason: null, lastError: null, clockOffsetMs: 0,
 };
 
 interface Pending { resolve: (r: RequestResult) => void; timer: ReturnType<typeof setTimeout> }
@@ -217,7 +222,7 @@ export class RoomConnection {
       case 'snapshot': {
         const cur = this.state.snapshot;
         if (cur && (m.snapshot.roomId !== cur.roomId || m.snapshot.revision < cur.revision)) return; // stale or foreign
-        this.set({ ...this.state, snapshot: m.snapshot });
+        this.set({ ...this.state, snapshot: m.snapshot, clockOffsetMs: m.snapshot.serverNow - Date.now() });
         return;
       }
       case 'ack':
@@ -228,6 +233,7 @@ export class RoomConnection {
         this.set({ ...this.state, lastError: { code: m.code, message: m.message } });
         return;
       case 'pong':
+        this.set({ ...this.state, clockOffsetMs: m.serverNow - Date.now() });
         return;
     }
   }

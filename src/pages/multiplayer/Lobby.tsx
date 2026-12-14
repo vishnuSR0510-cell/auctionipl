@@ -1,12 +1,13 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { Check, Copy, Crown, Link2, Loader2, LogOut, PlayCircle, RefreshCw, Share2, ShieldCheck, Users, Wifi, WifiOff } from 'lucide-react';
+import { Check, Copy, Crown, Link2, Loader2, LogOut, PlayCircle, RefreshCw, Share2, ShieldCheck, Users } from 'lucide-react';
 import { normaliseRoomId, type RoomSnapshot } from '../../../shared/protocol';
 import type { ConnectionState, RoomConnection } from '../../multiplayer/connection';
 import { connectionLabel, invitationLink, lobbyCounts, seatCards, startControl, type SeatCard } from '../../multiplayer/lobbyModel';
 import { useRoomConnection } from '../../multiplayer/useRoomConnection';
 import { useMultiplayer } from './services';
-import { Card, Notice } from './ui';
+import RoomStage from './RoomStage';
+import { Card, ConnectionBadge, Notice } from './ui';
 
 // ====================================================================== page (wiring)
 
@@ -28,7 +29,7 @@ export default function Lobby() {
 
   if (!roomId) return <NoSeat roomId={null} />;
   if (!session) return <NoSeat roomId={roomId} />;
-  return <LobbyScreen roomId={roomId} state={state} connection={connection} onForget={() => { sessions.forget(roomId); setSession(null); }} />;
+  return <LobbyScreen roomId={roomId} token={session.token} state={state} connection={connection} onForget={() => { sessions.forget(roomId); setSession(null); }} />;
 }
 
 function NoSeat({ roomId }: { roomId: string | null }) {
@@ -50,7 +51,7 @@ function NoSeat({ roomId }: { roomId: string | null }) {
   );
 }
 
-function LobbyScreen({ roomId, state, connection, onForget }: { roomId: string; state: ConnectionState; connection: RoomConnection | null; onForget: () => void }) {
+function LobbyScreen({ roomId, token, state, connection, onForget }: { roomId: string; token: string; state: ConnectionState; connection: RoomConnection | null; onForget: () => void }) {
   const { confirm, pageHref } = useMultiplayer();
   const navigate = useNavigate();
   const [pending, setPending] = useState(false);
@@ -71,6 +72,11 @@ function LobbyScreen({ roomId, state, connection, onForget }: { roomId: string; 
 
   if (state.phase === 'ended') {
     return <EndedPanel roomId={roomId} state={state} onRetry={() => connection?.retryNow()} onForget={() => { onForget(); navigate(`/multiplayer/join/${roomId}`); }} />;
+  }
+
+  // After the lobby closes, the room moves through numbers → franchises → auction → results (Stages 4–7).
+  if (state.snapshot && state.snapshot.stage !== 'waiting') {
+    return <RoomStage roomId={roomId} token={token} state={state} connection={connection} onLeave={leave} />;
   }
 
   return (
@@ -234,16 +240,6 @@ export function LobbyView({ roomId, snapshot, state, pending, actionError, invit
         </>
       )}
     </div>
-  );
-}
-
-function ConnectionBadge({ label, tone }: { label: string; tone: 'ok' | 'wait' | 'bad' }) {
-  const styles = { ok: 'bg-emerald-50 text-emerald-700 ring-emerald-200', wait: 'bg-blue-50 text-blue-700 ring-blue-200', bad: 'bg-amber-50 text-amber-800 ring-amber-200' }[tone];
-  const Icon = tone === 'ok' ? Wifi : tone === 'wait' ? Loader2 : WifiOff;
-  return (
-    <span role="status" aria-live="polite" data-testid="connection-status" className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[12.5px] font-semibold ring-1 ${styles}`}>
-      <Icon className={`h-3.5 w-3.5 ${tone === 'wait' ? 'animate-spin' : ''}`} aria-hidden />{label}
-    </span>
   );
 }
 
