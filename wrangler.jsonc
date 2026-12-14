@@ -1,6 +1,7 @@
-// Cloudflare Worker for the multiplayer auction game — LOCAL DEVELOPMENT ONLY for now.
-// No account_id, no routes and no remote bindings: nothing here can reach a Cloudflare account.
-// Local data is written under .wrangler/ (git-ignored). Deployment needs separate, explicit approval.
+// Cloudflare Worker for the multiplayer auction game. One Worker serves both the built website (dist/, Workers
+// Static Assets) and the auction API/WebSockets under /api/*, so the page and the API share one origin.
+// No account_id, routes, vars or secrets here; `wrangler deploy` uses the account of whoever is logged in.
+// Local data is written under .wrangler/ (git-ignored). Build first: `npm run build`, then `npx wrangler deploy`.
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "ipl-auction-game",
@@ -13,6 +14,9 @@
     "bindings": [{ "name": "ROOMS", "class_name": "RoomDurableObject" }]
   },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["RoomDurableObject"] }],
+
+  // The website: files from `npm run build`. Only /api/* runs the Worker; everything else is a static file.
+  "assets": { "directory": "./dist", "run_worker_first": ["/api/*"] },
 
   // Per-IP limits for the HTTP endpoints (Workers Rate Limiting binding; simulated locally by Wrangler).
   // namespace_id is a number we choose, not an account resource. WebSocket messages have their own per-socket

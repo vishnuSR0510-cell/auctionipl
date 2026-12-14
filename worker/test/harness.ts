@@ -2,7 +2,7 @@
 // No Cloudflare account or credentials are used. Each harness persists to its own temporary directory,
 // separate from `wrangler dev` data (.wrangler/) and deleted afterwards.
 
-import { mkdtempSync, rmSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { unstable_startWorker } from 'wrangler';
@@ -38,6 +38,9 @@ const TEST_LIMITS = {
  * `realLimits` keeps the HTTP rate limits from wrangler.jsonc (for the rate-limit test).
  */
 export async function startLocalWorker(persistDir: string, port = 0, vars: Record<string, string> = {}, realLimits = false): Promise<LocalWorker> {
+  // wrangler.jsonc serves the built website from dist/ (Workers Static Assets); Wrangler refuses to start if the
+  // folder is missing, as on a fresh checkout before `npm run build`. The API tests do not need the website.
+  mkdirSync('dist', { recursive: true });
   const worker = await unstable_startWorker({
     config: 'wrangler.jsonc',
     bindings: {
