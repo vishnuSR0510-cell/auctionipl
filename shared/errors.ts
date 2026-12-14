@@ -41,6 +41,13 @@ export const ErrorCode = {
   RESERVE_VIOLATION: 'RESERVE_VIOLATION',
   SQUAD_FULL: 'SQUAD_FULL',
   OVERSEAS_LIMIT: 'OVERSEAS_LIMIT',
+  /** The lot's timer has run out (or the lot is already sold/unsold), so no more bids are taken. */
+  BIDDING_CLOSED: 'BIDDING_CLOSED',
+  /** The action names a player that is no longer the current lot (a click made before the screen updated). */
+  STALE_ACTION: 'STALE_ACTION',
+
+  // Abuse protection
+  RATE_LIMITED: 'RATE_LIMITED',
 
   // Team management
   NOT_YOUR_FRANCHISE: 'NOT_YOUR_FRANCHISE',

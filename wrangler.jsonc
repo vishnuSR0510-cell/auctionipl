@@ -14,6 +14,14 @@
   },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["RoomDurableObject"] }],
 
+  // Per-IP limits for the HTTP endpoints (Workers Rate Limiting binding; simulated locally by Wrangler).
+  // namespace_id is a number we choose, not an account resource. WebSocket messages have their own per-socket
+  // limit inside the room (worker/policy.ts).
+  "ratelimits": [
+    { "name": "CREATE_LIMITER", "namespace_id": "2027001", "simple": { "limit": 10, "period": 60 } },
+    { "name": "ROOM_LIMITER", "namespace_id": "2027002", "simple": { "limit": 60, "period": 60 } }
+  ],
+
   "dev": {
     "ip": "127.0.0.1",
     "port": 8787,

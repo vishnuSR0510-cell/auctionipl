@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { RoomConnection, roomSocketUrl, type ConnectionState } from './connection';
 
 const IDLE: ConnectionState = {
-  phase: 'idle', snapshot: null, seat: null, isOriginalHost: false, attempt: 0, retryAt: null, endReason: null, lastError: null,
+  phase: 'idle', snapshot: null, seat: null, isOriginalHost: false, attempt: 0, retryAt: null, endReason: null, lastError: null, clockOffsetMs: 0,
 };
 
 export interface UseRoomConnectionOptions {

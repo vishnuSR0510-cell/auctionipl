@@ -339,19 +339,19 @@ describe('invalid messages from an authenticated participant', () => {
     c.close();
   });
 
-  it('answers later-stage actions with NOT_AVAILABLE and changes nothing', async () => {
+  it('refuses later-stage actions in the waiting lobby and changes nothing', async () => {
     const [host] = await roomOf(w, 1);
     const c = await connect(w, host);
     const before = await c.snapshot();
-    for (const m of [
-      { type: 'select_number', number: 1 },
-      { type: 'start_auction' },
-      { type: 'bid', playerId: '002-daryl-mitchell', amountLakh: 200 },
-      { type: 'advance', playerId: '002-daryl-mitchell' },
-      { type: 'set_playing_xi', playerIds: [] },
-    ]) {
+    for (const [m, expected] of [
+      [{ type: 'select_number', number: 1 }, ErrorCode.WRONG_STAGE],
+      [{ type: 'start_auction' }, ErrorCode.INVALID_TRANSITION],
+      [{ type: 'bid', playerId: '002-daryl-mitchell', amountLakh: 200 }, ErrorCode.WRONG_STAGE],
+      [{ type: 'advance', playerId: '002-daryl-mitchell' }, ErrorCode.WRONG_STAGE],
+      [{ type: 'set_playing_xi', playerIds: [] }, ErrorCode.WRONG_STAGE],
+    ] as const) {
       c.send(m);
-      expect((await c.error()).code).toBe(ErrorCode.NOT_AVAILABLE);
+      expect((await c.error()).code).toBe(expected);
     }
     c.send({ type: 'hello', token: host.token, protocolVersion: 1, datasetVersion: before.datasetVersion });
     expect((await c.error()).code).toBe(ErrorCode.INVALID_MESSAGE);

@@ -5,7 +5,7 @@
 import { ErrorCode } from '../../shared/errors';
 import {
   isRoomId, isSessionToken, normaliseRoomId, parseCreateRoomRequest, parseJoinRoomRequest,
-  type RoomSummary, type SeatGrant,
+  type HistoryResponse, type RoomSummary, type SeatGrant,
 } from '../../shared/protocol';
 import { PARTICIPANTS_PER_ROOM } from '../../shared/rules';
 
@@ -34,6 +34,7 @@ const FRIENDLY: Partial<Record<ApiErrorCode, { message: string; field?: ApiError
   [ErrorCode.ROOM_NOT_JOINABLE]: { message: 'This auction has already started, so no one else can join.', field: 'roomId' },
   [ErrorCode.NAME_TAKEN]: { message: 'Someone in this room already uses that name. Please choose another.', field: 'participantName' },
   [ErrorCode.MESSAGE_TOO_LARGE]: { message: 'That request was too large.' },
+  [ErrorCode.RATE_LIMITED]: { message: 'Too many requests from this network. Please wait a minute and try again.' },
   NETWORK_ERROR: { message: 'Could not reach the auction server. Check that it is running and try again.' },
   BAD_RESPONSE: { message: 'The auction server sent an unexpected reply. Please try again.' },
 };
@@ -83,6 +84,16 @@ export class RoomApi {
     return this.request(`/api/rooms/${roomId}`, { method: 'GET' }, isRoomSummary);
   }
 
+  /** Full auction history. The token goes in the Authorization header, never in the URL. */
+  async getHistory(roomIdInput: unknown, token: string): Promise<ApiResult<HistoryResponse>> {
+    const roomId = normaliseRoomId(roomIdInput);
+    if (!roomId) return fail(ErrorCode.ROOM_NOT_FOUND, 'Invalid room ID', 0, 'roomId');
+    if (!isSessionToken(token)) return fail(ErrorCode.INVALID_SESSION, 'This device has no valid seat for the room', 0);
+    const r = await this.request(`/api/rooms/${roomId}/history`, { method: 'GET', headers: { Authorization: `Bearer ${token}` } }, isHistory);
+    if (r.ok && r.value.roomId !== roomId) return fail('BAD_RESPONSE', FRIENDLY.BAD_RESPONSE!.message, 200);
+    return r;
+  }
+
   private post<T>(path: string, body: unknown, guard: (v: unknown) => v is T): Promise<ApiResult<T>> {
     return this.request(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }, guard);
   }
@@ -119,4 +130,9 @@ function isRoomSummary(v: unknown): v is RoomSummary {
   const s = v as Partial<RoomSummary> | null;
   return !!s && isRoomId(s.roomId) && typeof s.auctionName === 'string' && typeof s.stage === 'string'
     && Number.isInteger(s.seatsTaken) && Number.isInteger(s.capacity) && typeof s.joinable === 'boolean';
+}
+
+function isHistory(v: unknown): v is HistoryResponse {
+  const h = v as Partial<HistoryResponse> | null;
+  return !!h && isRoomId(h.roomId) && typeof h.stage === 'string' && Array.isArray(h.lots) && (h.final === null || typeof h.final === 'object');
 }

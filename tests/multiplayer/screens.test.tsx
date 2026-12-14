@@ -286,9 +286,10 @@ describe('host controls', () => {
     await joinViaApi(host.roomId, 'P10');
     await waitFor(() => expect(start().disabled).toBe(false)); // enabled by the server snapshot, not a local count
     await click(start());
-    await waitFor(() => expect(byTestId(r.container, 'stage-notice')).not.toBeNull());
-    expect(start().disabled).toBe(true);
-    expect(text(byTestId(r.container, 'start-reason'))).toBe('Number selection has already started.');
+    // The lobby gives way to lucky-number selection (Stage 4); the Start button is gone with it.
+    await waitFor(() => expect(byTestId(r.container, 'room-stage')?.getAttribute('data-stage')).toBe('selecting'));
+    expect(byTestId(r.container, 'start-selection')).toBeNull();
+    expect(byTestId(r.container, 'numbers')!.querySelectorAll('button')).toHaveLength(10);
     expect((await summary(host.roomId)).stage).toBe('selecting');
   });
 
