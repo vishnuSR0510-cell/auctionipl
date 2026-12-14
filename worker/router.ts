@@ -6,6 +6,8 @@
 //   GET  /api/rooms/:roomId/ws    (WebSocket upgrade; authenticate with a "hello" message)
 //   GET  /api/rooms/:roomId/history  Authorization: Bearer <token>  → 200 HistoryResponse (participants only)
 //
+// Per-IP rate limits (429 RATE_LIMITED): creating rooms uses CREATE_LIMITER; reading a room, joining and the
+// history use ROOM_LIMITER. WebSocket upgrades are not limited here (the room caps sockets and limits messages).
 // Room ids are validated here, before any Durable Object is addressed, so junk ids never reach storage.
 
 import { ErrorCode, type ErrorCode as Code, type Result } from '../shared/errors';
@@ -24,7 +26,19 @@ const STATUS: Partial<Record<Code, number>> = {
   [ErrorCode.ROOM_NOT_JOINABLE]: 409,
   [ErrorCode.NAME_TAKEN]: 409,
   [ErrorCode.INVALID_SESSION]: 401,
+  [ErrorCode.RATE_LIMITED]: 429,
 };
+
+/** Client address as Cloudflare reports it; every local request shares one key. Never logged. */
+const clientKey = (request: Request) => request.headers.get('CF-Connecting-IP') ?? 'local';
+
+/** True when this client is over `limiter`'s budget. */
+async function limited(limiter: RateLimit, request: Request): Promise<boolean> {
+  const { success } = await limiter.limit({ key: clientKey(request) });
+  return !success;
+}
+
+const tooMany = () => errorResponse(ErrorCode.RATE_LIMITED, 'Too many requests; please wait a minute and try again');
 
 /** Session token from "Authorization: Bearer <token>". Tokens never travel in URLs. */
 function bearerToken(request: Request): string | null {
@@ -84,6 +98,7 @@ export async function handleRequest(request: Request, env: Env): Promise<Respons
   // POST /api/rooms
   if (parts.length === 2) {
     if (request.method !== 'POST') return errorResponse(ErrorCode.INVALID_MESSAGE, 'Method not allowed', 405);
+    if (await limited(env.CREATE_LIMITER, request)) return tooMany();
     const body = await readJson(request);
     if (!body.ok) return fromResult(body);
     const req = parseCreateRoomRequest(body.value);
@@ -99,6 +114,8 @@ export async function handleRequest(request: Request, env: Env): Promise<Respons
   const roomId = normaliseRoomId(parts[2]);
   if (!roomId) return errorResponse(ErrorCode.ROOM_NOT_FOUND, 'Invalid room id', 404);
   const stub = roomStub(env, roomId);
+  const isSocket = parts.length === 4 && parts[3] === 'ws';
+  if (!isSocket && await limited(env.ROOM_LIMITER, request)) return tooMany();
 
   // GET /api/rooms/:id
   if (parts.length === 3) {

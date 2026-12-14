@@ -34,6 +34,7 @@ const FRIENDLY: Partial<Record<ApiErrorCode, { message: string; field?: ApiError
   [ErrorCode.ROOM_NOT_JOINABLE]: { message: 'This auction has already started, so no one else can join.', field: 'roomId' },
   [ErrorCode.NAME_TAKEN]: { message: 'Someone in this room already uses that name. Please choose another.', field: 'participantName' },
   [ErrorCode.MESSAGE_TOO_LARGE]: { message: 'That request was too large.' },
+  [ErrorCode.RATE_LIMITED]: { message: 'Too many requests from this network. Please wait a minute and try again.' },
   NETWORK_ERROR: { message: 'Could not reach the auction server. Check that it is running and try again.' },
   BAD_RESPONSE: { message: 'The auction server sent an unexpected reply. Please try again.' },
 };

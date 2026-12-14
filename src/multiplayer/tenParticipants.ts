@@ -22,7 +22,7 @@ export interface TenParticipantReport {
   grants: SeatGrant[];
 }
 
-function waitFor(c: RoomConnection, pred: (s: ConnectionState) => boolean, timeoutMs: number): Promise<ConnectionState> {
+export function waitFor(c: RoomConnection, pred: (s: ConnectionState) => boolean, timeoutMs: number): Promise<ConnectionState> {
   return new Promise((resolve, reject) => {
     if (pred(c.getState())) return resolve(c.getState());
     const t = setTimeout(() => { off(); reject(new Error(`timed out in phase ${c.getState().phase}`)); }, timeoutMs);

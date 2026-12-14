@@ -34,6 +34,24 @@ The harness lives in `tools/sim` and `src/multiplayer/tenParticipants.ts`. The a
 it, so it is not in the production bundle. Test participants get a " (test)" name suffix when
 they fill an existing room.
 
+## Play a whole auction quickly (development only)
+
+Production uses a 20 s clock per player. For local runs, start the Worker with the test-only clock variables
+(never set these in production; see [MULTIPLAYER_PRODUCTION.md](MULTIPLAYER_PRODUCTION.md)):
+
+```bash
+npx wrangler dev --local --persist-to .wrangler/dev-state --var DEV_LOT_TIMER_MS:600 --var DEV_RESULT_PAUSE_MS:150 --var DEV_RESUME_GRACE_MS:400
+SIM_FULL=1 npm run sim:ten   # ten participants play all 282 players: steps 1-20, PASS/FAIL per check (~1 minute)
+```
+
+Use a longer `DEV_LOT_TIMER_MS` (for example `12000`) to bid by hand in the browser.
+
+## Rate limits locally
+
+`wrangler dev` simulates the HTTP rate limits from `wrangler.jsonc`, and every local request comes from the same
+address: after **10 room creations in a minute** you get "Too many requests" for a minute (60 for joins and room
+reads). Automated tests start their Workers with much higher limits, except `worker/test/rateLimit.test.ts`.
+
 ## Checks
 
 ```bash
