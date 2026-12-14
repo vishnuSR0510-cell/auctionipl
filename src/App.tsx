@@ -1,10 +1,11 @@
 import { lazy, Suspense } from 'react';
-import { HashRouter, Route, Routes } from 'react-router-dom';
+import { HashRouter, Navigate, Route, Routes } from 'react-router-dom';
 import Layout from './components/Layout';
 import { StoreProvider } from './lib/store';
 import { CATEGORIES } from './lib/nav';
 import PlayersPage from './pages/PlayersPage';
 import NotFound from './pages/NotFound';
+import { AUCTION_ONLY } from './siteMode';
 
 const Dashboard = lazy(() => import('./pages/Dashboard'));
 const Analytics = lazy(() => import('./pages/Analytics'));
@@ -31,6 +32,13 @@ export default function App() {
       {/* Hash routing: every route works on any static host and from the file system, with no server rewrites. */}
       <HashRouter>
         <Suspense fallback={<Loading />}>
+          {AUCTION_ONLY ? (
+            // Auction-only site: the analysis pages are hidden (not removed); every other address opens the auction.
+            <Routes>
+              <Route path="/multiplayer/*" element={<MultiplayerRoutes />} />
+              <Route path="*" element={<Navigate to="/multiplayer" replace />} />
+            </Routes>
+          ) : (
           <Routes>
             <Route path="/present/:kind/:key?" element={<Present />} />
             {/* Multiplayer mini auction: its own slim layout, loaded only when visited. */}
@@ -56,6 +64,7 @@ export default function App() {
               <Route path="*" element={<NotFound />} />
             </Route>
           </Routes>
+          )}
         </Suspense>
       </HashRouter>
     </StoreProvider>

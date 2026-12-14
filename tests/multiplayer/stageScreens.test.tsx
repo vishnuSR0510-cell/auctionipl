@@ -3,6 +3,7 @@
 // WebSockets to the local Worker + Durable Object); the other nine are scripted WebSocket clients.
 import { act } from 'react';
 import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
+import { catalogPlayer } from '../../shared/catalog';
 import type { RoomSnapshot, SeatGrant } from '../../shared/protocol';
 import { RoomApi } from '../../src/multiplayer/api';
 import { auctionPlayer, bidBlocker, franchiseName } from '../../src/multiplayer/roomModel';
@@ -114,16 +115,34 @@ describe('the room after the lobby, through the real screens', () => {
       expect(text(byTestId(r.container, 'bid-reason'))).toBe(blocker);
     }
 
+    // ---- current set panel and the host's Hold / Resume
+    expect(text(byTestId(r.container, 'set-title'))).toContain(`Set ${catalogPlayer(lot.playerId)!.setNo}`);
+    expect(byTestId(r.container, `set-player-${lot.playerId}`)).not.toBeNull();
+    await click(byTestId(r.container, 'hold-button'));
+    await waitFor(() => expect(byTestId(r.container, 'hold-banner')).not.toBeNull());
+    await waitFor(() => expect(latest(others[0])!.held).toBe(true));
+    expect(text(byTestId(r.container, 'hold-button'))).toContain('Resume auction');
+    await click(byTestId(r.container, 'hold-button'));
+    await waitFor(() => expect(byTestId(r.container, 'hold-banner')).toBeNull());
+    await waitFor(() => expect(latest(others[0])!.held).toBe(false));
+
     // ---- Stage 6: Playing XI (own franchise only)
     await click(byTestId(r.container, 'tab-teams'));
     await waitFor(() => expect(text(byTestId(r.container, 'team-name'))).toBe(franchiseName(mine)));
-    const toggles = [...byTestId(r.container, 'squad')!.querySelectorAll<HTMLButtonElement>('button[aria-pressed]')];
-    expect(toggles.length).toBeGreaterThan(2);
-    await click(toggles[0]);
-    await click(toggles[1]);
+    expect(byTestId(r.container, 'xi-formation')).not.toBeNull();
+    const addButtons = () => [...byTestId(r.container, 'squad')!.querySelectorAll<HTMLButtonElement>('button[data-testid^="xi-add-"]')];
+    expect(addButtons().length).toBeGreaterThan(2);
+    const firstId = addButtons()[0].dataset.testid!.slice('xi-add-'.length);
+    await click(addButtons()[0]);
+    const secondId = addButtons()[0].dataset.testid!.slice('xi-add-'.length);
+    await click(addButtons()[0]);
+    expect(byTestId(r.container, 'xi-slot-0')!.getAttribute('data-player')).toBe(firstId);
+    expect(byTestId(r.container, 'xi-slot-1')!.getAttribute('data-player')).toBe(secondId);
+    await click(byTestId(r.container, 'xi-c-1')); // second batter is captain
     await click(byTestId(r.container, 'save-xi'));
-    await waitFor(() => expect(latest(others[0])!.franchises.find((f) => f.code === mine)!.playingXI).toHaveLength(2));
+    await waitFor(() => expect(latest(others[0])!.franchises.find((f) => f.code === mine)!).toMatchObject({ playingXI: [firstId, secondId], captain: secondId, viceCaptain: null }));
     await waitFor(() => expect(text(byTestId(r.container, 'xi-count'))).toBe('2/11'));
+    expect(text(byTestId(r.container, 'xi-list'))).toContain('(C)');
     const tags = [...byTestId(r.container, 'squad')!.querySelectorAll('[data-testid="squad-tag"]')].map((e) => text(e));
     expect(tags.filter((t) => t === 'R').length).toBeGreaterThan(0);
     if (blocker === null) expect(tags).toContain('NEW');
@@ -131,7 +150,8 @@ describe('the room after the lobby, through the real screens', () => {
     await click(byTestId(r.container, `team-tab-${otherCode}`));
     await waitFor(() => expect(text(byTestId(r.container, 'team-name'))).toBe(franchiseName(otherCode)));
     expect(byTestId(r.container, 'save-xi')).toBeNull();
-    expect(byTestId(r.container, 'squad')!.querySelectorAll('button[aria-pressed]')).toHaveLength(0);
+    expect(byTestId(r.container, 'squad')!.querySelectorAll('button')).toHaveLength(0);
+    expect(byTestId(r.container, 'xi-formation')!.querySelectorAll('button, select')).toHaveLength(0); // read-only field
 
     // ---- Stage 7: results, filters and the server's history
     await click(byTestId(r.container, 'tab-results'));

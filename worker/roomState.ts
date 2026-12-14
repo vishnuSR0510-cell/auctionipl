@@ -12,6 +12,7 @@ import { isJoinable, validateTransition, type Actor, type RoomStage } from '../s
 import {
   LOT_BIDS_IN_SNAPSHOT, RECENT_RESULTS_IN_SNAPSHOT,
   type FranchiseView, type LotResultView, type LotView, type ParticipantView, type ResolveReason, type RoomSnapshot, type RoomSummary,
+  type XiRole,
 } from '../shared/protocol';
 import { nextBidLakh, PARTICIPANTS_PER_ROOM } from '../shared/rules';
 import { constantTimeEqual } from './crypto';
@@ -82,7 +83,12 @@ export interface StoredTeam {
   squadCount: number;
   overseasCount: number;
   purchases: StoredPurchase[];
+  /** Batting order, position 1 first. */
   playingXI: string[];
+  /** Optional (absent in rooms saved before they existed): captain, vice-captain and one role per XI position. */
+  captain?: string | null;
+  viceCaptain?: string | null;
+  xiRoles?: (XiRole | null)[];
 }
 
 export interface StoredResult {
@@ -110,6 +116,8 @@ export interface StoredAuction {
   teams: StoredTeam[];
   /** Sequence number of the last accepted bid in this room. */
   bidSeq: number;
+  /** The host put the auction on hold (absent = false): the clock is stopped until the host resumes. */
+  held?: boolean;
 }
 
 export function createRoom(args: {
@@ -237,6 +245,7 @@ export function toSnapshot(room: StoredRoom, connected: ReadonlySet<number>, now
     recentResults: results.slice(-RECENT_RESULTS_IN_SNAPSHOT).reverse().map(resultView),
     unsold: results.filter((r) => r.outcome === 'unsold').map((r) => r.playerId),
     timing: a ? { lotMs: a.timing.lotMs, pauseMs: a.timing.pauseMs } : null,
+    held: room.stage === 'auction' && !!a?.held,
     completedAt: room.completedAt,
     serverNow: now,
   };
@@ -255,6 +264,9 @@ function franchiseViews(room: StoredRoom): FranchiseView[] {
       overseasCount: team?.overseasCount ?? opening.overseasCount,
       purchases: (team?.purchases ?? []).map((x) => ({ ...x })),
       playingXI: [...(team?.playingXI ?? [])],
+      captain: team?.captain ?? null,
+      viceCaptain: team?.viceCaptain ?? null,
+      xiRoles: (team?.playingXI ?? []).map((_, i) => team?.xiRoles?.[i] ?? null),
     };
   });
 }

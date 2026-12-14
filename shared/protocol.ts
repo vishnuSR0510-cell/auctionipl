@@ -8,11 +8,20 @@ import type { FranchiseCode } from './catalog';
 import type { RoomStage } from './lifecycle';
 import { PARTICIPANTS_PER_ROOM } from './rules';
 
-/** 2: Stage 4–7 room state (lucky numbers, allocation, live lot, teams, results). Clients on 1 are asked to reload. */
-export const PROTOCOL_VERSION = 2;
+/**
+ * 2: Stage 4–7 room state (lucky numbers, allocation, live lot, teams, results).
+ * 3: host hold/resume, `held` in snapshots, Playing XI with captain, vice-captain and roles.
+ * Clients on an older version are asked to reload.
+ */
+export const PROTOCOL_VERSION = 3;
 /** Largest inbound WebSocket text frame accepted, in characters. */
 export const MAX_CLIENT_MESSAGE_CHARS = 4096;
 export const PLAYING_XI_SIZE = 11;
+
+/** Role a player is given in a Playing XI (same tags as the analysis site's Dream XI builder). */
+export const XI_ROLES = ['BAT', 'WK', 'AR_PACE', 'AR_SPIN', 'PACE', 'SPIN'] as const;
+export type XiRole = (typeof XI_ROLES)[number];
+export const isXiRole = (v: unknown): v is XiRole => typeof v === 'string' && (XI_ROLES as readonly string[]).includes(v);
 
 // ---------------------------------------------------------------- field formats
 
@@ -92,7 +101,14 @@ export type ClientMessage =
   | (Base & { type: 'bid'; playerId: string; amountLakh: number })
   /** Host only, and only when the current player has no bids. */
   | (Base & { type: 'advance'; playerId: string })
-  | (Base & { type: 'set_playing_xi'; playerIds: string[] });
+  /** Host only: stop the clock (no bids, no passes, no next player) until `resume`. */
+  | (Base & { type: 'hold' })
+  | (Base & { type: 'resume' })
+  /**
+   * Owner only. playerIds in batting order (position 1 first). Optional: captain and vice-captain (two different
+   * players of the XI) and a role per position (same length as playerIds, null = not assigned).
+   */
+  | (Base & { type: 'set_playing_xi'; playerIds: string[]; captainId?: string | null; viceCaptainId?: string | null; roles?: (XiRole | null)[] });
 
 export type ClientMessageType = ClientMessage['type'];
 
@@ -105,7 +121,9 @@ const CLIENT_FIELDS: Record<ClientMessageType, readonly string[]> = {
   start_auction: [],
   bid: ['playerId', 'amountLakh'],
   advance: ['playerId'],
-  set_playing_xi: ['playerIds'],
+  hold: [],
+  resume: [],
+  set_playing_xi: ['playerIds', 'captainId', 'viceCaptainId', 'roles'],
 };
 
 export const CLIENT_MESSAGE_TYPES = Object.keys(CLIENT_FIELDS) as ClientMessageType[];
@@ -164,6 +182,8 @@ export function validateClientMessage(data: unknown): Result<ClientMessage> {
     case 'ping':
     case 'start_selection':
     case 'start_auction':
+    case 'hold':
+    case 'resume':
       return ok({ ...base, type: t });
     case 'select_number':
       if (!isInt(m.number) || m.number < 1 || m.number > PARTICIPANTS_PER_ROOM) return bad(`number must be an integer from 1 to ${PARTICIPANTS_PER_ROOM}`);
@@ -180,7 +200,19 @@ export function validateClientMessage(data: unknown): Result<ClientMessage> {
       if (!Array.isArray(ids) || ids.length > PLAYING_XI_SIZE) return fail(ErrorCode.INVALID_PLAYING_XI, `playerIds must be a list of at most ${PLAYING_XI_SIZE}`);
       if (!ids.every(isPlayerId)) return fail(ErrorCode.INVALID_PLAYING_XI, 'playerIds contains an invalid id');
       if (new Set(ids).size !== ids.length) return fail(ErrorCode.INVALID_PLAYING_XI, 'playerIds contains duplicates');
-      return ok({ ...base, type: t, playerIds: [...ids] });
+      const leader = (v: unknown) => v === undefined || v === null || (isPlayerId(v) && ids.includes(v));
+      if (!leader(m.captainId) || !leader(m.viceCaptainId)) return fail(ErrorCode.INVALID_PLAYING_XI, 'Captain and vice-captain must be players in the XI');
+      if (m.captainId != null && m.captainId === m.viceCaptainId) return fail(ErrorCode.INVALID_PLAYING_XI, 'Captain and vice-captain must be different players');
+      const roles = m.roles;
+      if (roles !== undefined && (!Array.isArray(roles) || roles.length !== ids.length || !roles.every((r) => r === null || isXiRole(r)))) {
+        return fail(ErrorCode.INVALID_PLAYING_XI, 'roles must give one role (or null) per player');
+      }
+      return ok({
+        ...base, type: t, playerIds: [...ids],
+        ...(m.captainId !== undefined ? { captainId: m.captainId as string | null } : {}),
+        ...(m.viceCaptainId !== undefined ? { viceCaptainId: m.viceCaptainId as string | null } : {}),
+        ...(roles !== undefined ? { roles: [...(roles as (XiRole | null)[])] } : {}),
+      });
     }
   }
 }
@@ -208,7 +240,13 @@ export interface FranchiseView {
   overseasCount: number;
   /** Players bought in this room, in the order they were sold. Retained players come from the catalogue. */
   purchases: PurchaseView[];
+  /** Batting order, position 1 first. */
   playingXI: string[];
+  /** Player ids from playingXI, or null. */
+  captain: string | null;
+  viceCaptain: string | null;
+  /** One per playingXI entry. */
+  xiRoles: (XiRole | null)[];
 }
 
 export type LotStatus = 'open' | 'paused' | 'sold' | 'unsold';
@@ -289,6 +327,8 @@ export interface RoomSnapshot {
   unsold: string[];
   /** Clock settings this room's auction runs with (ms); null before the auction starts. */
   timing: { lotMs: number; pauseMs: number } | null;
+  /** The host has put the auction on hold: the clock is stopped and nothing moves until the host resumes. */
+  held: boolean;
   completedAt: number | null;
   serverNow: number;
 }

@@ -10,7 +10,7 @@ import { auctionOrder, catalogPlayer, openingFranchiseStates, type FranchiseCode
 import { fnv1a32 } from '../shared/datasetVersion';
 import { AuctionError, ErrorCode, fail, ok, type Result } from '../shared/errors';
 import { validateTransition } from '../shared/lifecycle';
-import { PLAYING_XI_SIZE, type FinalResult, type HistoryLot, type ResolveReason } from '../shared/protocol';
+import { PLAYING_XI_SIZE, type FinalResult, type HistoryLot, type ResolveReason, type XiRole } from '../shared/protocol';
 import {
   applyPurchase, BID_TIMER_SECONDS, checkTeamCanBuy, PARTICIPANTS_PER_ROOM, RESULT_PAUSE_SECONDS, RESUME_GRACE_SECONDS, validateBid,
 } from '../shared/rules';
@@ -103,6 +103,7 @@ export function placeBid(room: StoredRoom, seat: number, playerId: string, amoun
   if (room.stage !== 'auction' || !a) return fail(ErrorCode.WRONG_STAGE, 'The auction is not running');
   const franchise = franchiseOf(room, seat);
   if (!franchise) return fail(ErrorCode.NOT_YOUR_FRANCHISE, 'You do not have a franchise in this room');
+  if (a.held) return fail(ErrorCode.AUCTION_ON_HOLD, 'The host has put the auction on hold');
   const lot = a.lot;
   if (!lot) return fail(ErrorCode.NO_ACTIVE_LOT, 'No player is up for auction');
   if (lot.playerId !== playerId) return fail(ErrorCode.STALE_ACTION, 'That player is no longer on the block');
@@ -138,6 +139,7 @@ export function advance(room: StoredRoom, seat: number, connected: ReadonlySet<n
   const a = room.auction;
   if (room.stage !== 'auction' || !a) return fail(ErrorCode.WRONG_STAGE, 'The auction is not running');
   if (actorFor(room, seat, connected) === 'participant') return fail(ErrorCode.NOT_HOST, 'Only the host can move to the next player');
+  if (a.held) return fail(ErrorCode.AUCTION_ON_HOLD, 'Resume the auction first');
   const lot = a.lot;
   if (!lot) return fail(ErrorCode.NO_ACTIVE_LOT, 'No player is up for auction');
   if (lot.playerId !== playerId) return fail(ErrorCode.STALE_ACTION, 'That player is no longer on the block');
@@ -152,11 +154,48 @@ export function advance(room: StoredRoom, seat: number, connected: ReadonlySet<n
 }
 
 /**
+ * Host puts the auction on hold: an open player's clock stops with the time that was left (bids and passes are
+ * refused), and after a result the next player does not open, until the host resumes.
+ */
+export function hold(room: StoredRoom, seat: number, connected: ReadonlySet<number>, now: number): Result<Change> {
+  const a = room.auction;
+  if (room.stage !== 'auction' || !a) return fail(ErrorCode.WRONG_STAGE, 'The auction is not running');
+  if (actorFor(room, seat, connected) === 'participant') return fail(ErrorCode.NOT_HOST, 'Only the host can put the auction on hold');
+  if (a.held) return fail(ErrorCode.AUCTION_ON_HOLD, 'The auction is already on hold');
+  let lot = a.lot;
+  if (lot && lot.status === 'open' && lot.endsAt !== null) lot = { ...lot, endsAt: null, pausedRemainingMs: Math.max(0, lot.endsAt - now) };
+  return done({ ...room, auction: { ...a, lot, held: true } }, now);
+}
+
+/**
+ * Host resumes: the player's clock restarts with the time that was left, but at least the resume grace; if the
+ * hold came after a result, the next player opens now.
+ */
+export function resume(room: StoredRoom, seat: number, connected: ReadonlySet<number>, now: number): Result<Change> {
+  const a = room.auction;
+  if (room.stage !== 'auction' || !a) return fail(ErrorCode.WRONG_STAGE, 'The auction is not running');
+  if (actorFor(room, seat, connected) === 'participant') return fail(ErrorCode.NOT_HOST, 'Only the host can resume the auction');
+  if (!a.held) return fail(ErrorCode.INVALID_TRANSITION, 'The auction is not on hold');
+  const fx: Effects = { archived: [], final: null };
+  const lot = a.lot;
+  const unheld: StoredRoom = { ...room, auction: { ...a, held: false } };
+  if (!lot) return done(unheld, now);
+  if (lot.status === 'open') {
+    if (lot.pausedRemainingMs === null) return done(unheld, now);
+    const left = Math.max(lot.pausedRemainingMs, a.timing.resumeGraceMs);
+    return done(withLot(unheld, { ...lot, endsAt: now + left, pausedRemainingMs: null }), now);
+  }
+  if (lot.nextAt !== null && lot.nextAt <= now) return done(openFrom(unheld, lot.index + 1, now, connected.size > 0, fx), now, fx);
+  return done(unheld, now);
+}
+
+/**
  * Apply everything the clock has made due by `now`: close lots whose time is up, open the next lot when a result
  * pause ends. With nobody connected (`live` false) a lot whose time is up is paused instead of closed, because
  * nobody could have bid. Returns null when nothing was due.
  */
 export function tick(room: StoredRoom, now: number, live: boolean): Change | null {
+  if (room.auction?.held) return null; // on hold: nothing moves until the host resumes
   let r = room;
   const fx: Effects = { archived: [], final: null };
   let changed = false;
@@ -188,7 +227,7 @@ export function pauseClock(room: StoredRoom, now: number): Change | null {
 export function resumeClock(room: StoredRoom, now: number): Change | null {
   const a = room.auction;
   const lot = a?.lot;
-  if (room.stage !== 'auction' || !a || !lot || lot.status !== 'open' || lot.pausedRemainingMs === null) return null;
+  if (room.stage !== 'auction' || !a || a.held || !lot || lot.status !== 'open' || lot.pausedRemainingMs === null) return null;
   const left = Math.max(lot.pausedRemainingMs, a.timing.resumeGraceMs);
   return { room: touch(withLot(room, { ...lot, endsAt: now + left, pausedRemainingMs: null }), now), archived: [], final: null };
 }
@@ -196,7 +235,7 @@ export function resumeClock(room: StoredRoom, now: number): Change | null {
 /** When the room next needs the clock: a running lot's deadline or the end of a result pause. */
 export function nextDueAt(room: StoredRoom): number | null {
   const lot = room.stage === 'auction' ? room.auction?.lot : null;
-  if (!lot) return null;
+  if (!lot || room.auction?.held) return null;
   if (lot.status === 'open') return lot.pausedRemainingMs === null ? lot.endsAt : null;
   return lot.nextAt;
 }
@@ -210,11 +249,14 @@ export function squadIds(room: StoredRoom, code: FranchiseCode): string[] {
   return [...(opening?.retained.map((r) => r.id) ?? []), ...(team?.purchases.map((p) => p.playerId) ?? [])];
 }
 
+export interface XiExtras { captainId?: string | null; viceCaptainId?: string | null; roles?: readonly (XiRole | null)[] }
+
 /**
  * Only the participant who owns a franchise may set its Playing XI (host control does not extend to other teams).
- * At most 11 players, no duplicates, every one from that franchise's own squad. No other composition rule is imposed.
+ * At most 11 players in batting order, no duplicates, every one from that franchise's own squad. Optional captain
+ * and vice-captain (two different players of the XI) and one role per position. No other composition rule is imposed.
  */
-export function setPlayingXI(room: StoredRoom, seat: number, playerIds: readonly string[], now: number): Result<Change> {
+export function setPlayingXI(room: StoredRoom, seat: number, playerIds: readonly string[], now: number, extras: XiExtras = {}): Result<Change> {
   const a = room.auction;
   if ((room.stage !== 'auction' && room.stage !== 'completed') || !a) {
     return fail(ErrorCode.WRONG_STAGE, 'The Playing XI can be set once the auction has started');
@@ -226,7 +268,15 @@ export function setPlayingXI(room: StoredRoom, seat: number, playerIds: readonly
   const squad = new Set(squadIds(room, franchise));
   const outsider = playerIds.find((id) => !squad.has(id));
   if (outsider !== undefined) return fail(ErrorCode.INVALID_PLAYING_XI, `${outsider} is not in your squad`);
-  const teams = a.teams.map((t) => (t.code === franchise ? { ...t, playingXI: [...playerIds] } : t));
+  const captain = extras.captainId ?? null;
+  const viceCaptain = extras.viceCaptainId ?? null;
+  if ((captain !== null && !playerIds.includes(captain)) || (viceCaptain !== null && !playerIds.includes(viceCaptain))) {
+    return fail(ErrorCode.INVALID_PLAYING_XI, 'Captain and vice-captain must be players in the XI');
+  }
+  if (captain !== null && captain === viceCaptain) return fail(ErrorCode.INVALID_PLAYING_XI, 'Captain and vice-captain must be different players');
+  if (extras.roles && extras.roles.length !== playerIds.length) return fail(ErrorCode.INVALID_PLAYING_XI, 'Give one role (or none) per player');
+  const xiRoles = playerIds.map((_, i) => extras.roles?.[i] ?? null);
+  const teams = a.teams.map((t) => (t.code === franchise ? { ...t, playingXI: [...playerIds], captain, viceCaptain, xiRoles } : t));
   return done({ ...room, auction: { ...a, teams } }, now);
 }
 

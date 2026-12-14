@@ -2,7 +2,7 @@
 // Everything is derived from the server snapshot and the server-confirmed seat. Button states are a convenience;
 // the server re-checks every action and is the only authority on bids, money and ownership.
 
-import { catalogPlayer, openingState, type FranchiseCode } from '../../shared/catalog';
+import { catalogPlayer, catalogSets, openingState, type CatalogSet, type FranchiseCode } from '../../shared/catalog';
 import type { FranchiseView, LotView, ParticipantView, RoomSnapshot } from '../../shared/protocol';
 import { checkTeamCanBuy, MAX_OVERSEAS, MAX_SQUAD, maxBidLakh, MIN_SQUAD, PARTICIPANTS_PER_ROOM } from '../../shared/rules';
 import { players } from '../data/players';
@@ -120,6 +120,7 @@ export function bidControl(s: RoomSnapshot | null, seat: number | null, phase: C
   const lot = s.lot;
   const off = (reason: string, amountLakh: number | null = lot?.nextBidLakh ?? null): BidControl => ({ visible: true, enabled: false, amountLakh, reason });
   if (!lot) return off('Waiting for the next player…', null);
+  if (s.held) return off('The host has put the auction on hold.');
   if (lot.status === 'paused') return off('The clock is paused until participants reconnect.');
   if (lot.status !== 'open') return off(lot.status === 'sold' ? 'Sold. The next player is coming up.' : 'Unsold. The next player is coming up.');
   if (phase !== 'connected') return off('Reconnecting to the auction server…');
@@ -143,11 +144,77 @@ export function advanceControl(s: RoomSnapshot | null, seat: number | null, phas
   const lot = s.lot;
   const open = lot.status === 'open' || lot.status === 'paused';
   const label = open ? 'Pass player (unsold)' : 'Next player now';
+  if (s.held) return { visible: true, enabled: false, label, reason: 'The auction is on hold. Resume to continue.' };
   if (open && lot.bidCount > 0) return { visible: true, enabled: false, label, reason: 'This player has bids; the clock decides the result.' };
   if (phase !== 'connected') return { visible: true, enabled: false, label, reason: 'Reconnecting…' };
   if (pending) return { visible: true, enabled: false, label, reason: 'Working…' };
   return { visible: true, enabled: true, label, reason: open ? 'No bids yet. You can pass this player.' : null };
 }
+
+export interface HoldControl { visible: boolean; enabled: boolean; held: boolean; label: string }
+
+/** The host (original, or temporary while the original is away) can hold and resume the auction. */
+export function holdControl(s: RoomSnapshot | null, seat: number | null, phase: ConnectionPhase, pending: boolean): HoldControl {
+  const self = me(s, seat);
+  const held = !!s?.held;
+  const label = held ? 'Resume auction' : 'Hold auction';
+  if (!s || !self || !self.isHost || s.stage !== 'auction' || !s.lot) return { visible: false, enabled: false, held, label };
+  return { visible: true, enabled: phase === 'connected' && !pending, held, label };
+}
+
+// ====================================================================== current set
+
+export type SetEntryStatus = 'sold' | 'unsold' | 'on-block' | 'upcoming';
+
+export interface SetEntry {
+  id: string;
+  name: string;
+  status: SetEntryStatus;
+  /** Buyer, for a sold player. */
+  franchise: FranchiseCode | null;
+  /** Price paid (sold) or base price (otherwise). */
+  priceLakh: number;
+  isOverseas: boolean;
+}
+
+/** Set code of the player on the block, or of the last player when the auction is over. */
+export function currentSetCode(s: RoomSnapshot): string | null {
+  const id = s.lot?.playerId ?? s.recentResults[0]?.playerId;
+  return (id && catalogPlayer(id)?.setCode) || null;
+}
+
+export const setByCode = (code: string | null): CatalogSet | null => catalogSets.find((x) => x.code === code) ?? null;
+
+/**
+ * Every player of one set with where they stand: sold (to whom, for how much), unsold, on the block, or still to
+ * come. Read from the snapshot only (purchases, the unsold list and the current lot); sold first, then the player
+ * on the block, then players still to come, then unsold, each group in list order.
+ */
+export function setEntries(s: RoomSnapshot, code: string): SetEntry[] {
+  const set = setByCode(code);
+  if (!set) return [];
+  const sold = new Map<string, { franchise: FranchiseCode; priceLakh: number }>();
+  for (const f of s.franchises) for (const x of f.purchases) sold.set(x.playerId, { franchise: f.code, priceLakh: x.priceLakh });
+  const unsold = new Set(s.unsold);
+  const onBlock = s.lot && (s.lot.status === 'open' || s.lot.status === 'paused') ? s.lot.playerId : null;
+  const rank: Record<SetEntryStatus, number> = { sold: 0, 'on-block': 1, upcoming: 2, unsold: 3 };
+  return set.playerIds
+    .map((id): SetEntry => {
+      const c = catalogPlayer(id);
+      const name = auctionPlayer(id)?.fullName ?? c?.name ?? id;
+      const base = { id, name, isOverseas: c?.isOverseas ?? false };
+      const buy = sold.get(id);
+      if (buy) return { ...base, status: 'sold', franchise: buy.franchise, priceLakh: buy.priceLakh };
+      const status: SetEntryStatus = unsold.has(id) ? 'unsold' : id === onBlock ? 'on-block' : 'upcoming';
+      return { ...base, status, franchise: null, priceLakh: c?.basePriceLakh ?? 0 };
+    })
+    .map((e, i) => ({ e, i }))
+    .sort((a, b) => rank[a.e.status] - rank[b.e.status] || a.i - b.i)
+    .map(({ e }) => e);
+}
+
+/** True when every franchise has a full squad, so no further player could be bought. */
+export const allSquadsFull = (s: RoomSnapshot): boolean => s.franchises.length > 0 && s.franchises.every((f) => f.squadCount >= MAX_SQUAD);
 
 // ====================================================================== Stage 6: squads
 

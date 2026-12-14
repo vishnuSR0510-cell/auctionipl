@@ -222,6 +222,32 @@ describe('live bidding over WebSockets', () => {
     closeAll(room);
   });
 
+  it('the host can hold the auction: the clock stops for everyone, bids are refused, and resume continues it', async () => {
+    const room = await tenConnected();
+    const s = await auctionRunning(room);
+    const lot = s.lot!;
+    expect(await req(room.clients[4], { type: 'hold' })).toMatchObject({ ok: false, code: ErrorCode.NOT_HOST });
+    expect(await req(room.host, { type: 'hold' })).toEqual({ ok: true });
+    const held = await Promise.all(room.clients.map((c) => snap(c, (x) => x.held, 'held snapshot')));
+    expect(held.every((x) => x.lot!.playerId === lot.playerId && x.lot!.status === 'paused')).toBe(true);
+    // Well past the 600 ms test clock: still the same player, nothing resolved.
+    await new Promise((r) => setTimeout(r, 1_500));
+    const still = latest(room.host)!;
+    expect(still).toMatchObject({ held: true, resolvedLots: 0, lot: { playerId: lot.playerId, status: 'paused' } });
+    const bidder = eligible(still, lot.basePriceLakh)[0];
+    expect(await req(room.clients[seatOfFranchise(still, bidder) - 1], { type: 'bid', playerId: lot.playerId, amountLakh: lot.basePriceLakh }))
+      .toMatchObject({ ok: false, code: ErrorCode.AUCTION_ON_HOLD });
+    expect(await req(room.host, { type: 'advance', playerId: lot.playerId })).toMatchObject({ ok: false, code: ErrorCode.AUCTION_ON_HOLD });
+    expect(await req(room.clients[4], { type: 'resume' })).toMatchObject({ ok: false, code: ErrorCode.NOT_HOST });
+    expect(await req(room.host, { type: 'resume' })).toEqual({ ok: true });
+    const resumed = await snap(room.host, (x) => !x.held && x.lot?.status === 'open');
+    expect(resumed.lot!.playerId).toBe(lot.playerId);
+    expect(await req(room.clients[seatOfFranchise(still, bidder) - 1], { type: 'bid', playerId: lot.playerId, amountLakh: lot.basePriceLakh })).toEqual({ ok: true });
+    const sold = await snap(room.host, (x) => x.recentResults.length >= 1);
+    expect(sold.recentResults[0]).toMatchObject({ playerId: lot.playerId, outcome: 'sold', franchise: bidder });
+    closeAll(room);
+  });
+
   it('rate-limits a socket that floods messages', async () => {
     const room = await tenConnected();
     const c = room.clients[6];

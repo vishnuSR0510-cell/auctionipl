@@ -21,6 +21,9 @@ describe('client messages — valid shapes', () => {
     { type: 'advance', playerId: '002-daryl-mitchell' },
     { type: 'set_playing_xi', playerIds: ['ret27-csk-ruturaj-gaikwad', '002-daryl-mitchell'] },
     { type: 'set_playing_xi', playerIds: [] },
+    { type: 'set_playing_xi', playerIds: ['p-1', 'p-2'], captainId: 'p-2', viceCaptainId: null, roles: ['WK', null] },
+    { type: 'hold' },
+    { type: 'resume' },
     { type: 'ping', requestId: 'r-1_a' },
   ])('accepts %o', (m) => {
     const r = send(m);
@@ -28,7 +31,7 @@ describe('client messages — valid shapes', () => {
   });
 
   it('the protocol defines exactly these client message types', () => {
-    expect([...CLIENT_MESSAGE_TYPES].sort()).toEqual(['advance', 'bid', 'hello', 'ping', 'select_number', 'set_playing_xi', 'start_auction', 'start_selection']);
+    expect([...CLIENT_MESSAGE_TYPES].sort()).toEqual(['advance', 'bid', 'hello', 'hold', 'ping', 'resume', 'select_number', 'set_playing_xi', 'start_auction', 'start_selection']);
   });
 });
 
@@ -81,6 +84,21 @@ describe('client messages — rejected input', () => {
     expect(code(send({ type: 'set_playing_xi', playerIds: ['p-1', 'p-1'] }))).toBe(ErrorCode.INVALID_PLAYING_XI);
     expect(code(send({ type: 'set_playing_xi', playerIds: ['P 1'] }))).toBe(ErrorCode.INVALID_PLAYING_XI);
     expect(code(send({ type: 'set_playing_xi', playerIds: 'p-1' }))).toBe(ErrorCode.INVALID_PLAYING_XI);
+  });
+
+  it('rejects a captain or vice-captain outside the XI or the same for both, and bad roles', () => {
+    const ids = ['p-1', 'p-2'];
+    expect(code(send({ type: 'set_playing_xi', playerIds: ids, captainId: 'p-3' }))).toBe(ErrorCode.INVALID_PLAYING_XI);
+    expect(code(send({ type: 'set_playing_xi', playerIds: ids, viceCaptainId: 7 }))).toBe(ErrorCode.INVALID_PLAYING_XI);
+    expect(code(send({ type: 'set_playing_xi', playerIds: ids, captainId: 'p-1', viceCaptainId: 'p-1' }))).toBe(ErrorCode.INVALID_PLAYING_XI);
+    expect(code(send({ type: 'set_playing_xi', playerIds: ids, roles: ['BAT'] }))).toBe(ErrorCode.INVALID_PLAYING_XI);
+    expect(code(send({ type: 'set_playing_xi', playerIds: ids, roles: ['BAT', 'KEEPER'] }))).toBe(ErrorCode.INVALID_PLAYING_XI);
+    expect(code(send({ type: 'set_playing_xi', playerIds: ids, roles: 'BAT' }))).toBe(ErrorCode.INVALID_PLAYING_XI);
+  });
+
+  it('hold and resume carry no fields', () => {
+    expect(code(send({ type: 'hold', seconds: 30 }))).toBe(ErrorCode.INVALID_MESSAGE);
+    expect(code(send({ type: 'resume', isHost: true }))).toBe(ErrorCode.INVALID_MESSAGE);
   });
 
   it('rejects a malformed session token or requestId', () => {

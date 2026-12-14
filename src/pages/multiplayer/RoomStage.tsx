@@ -34,8 +34,10 @@ export interface RoomStageProps {
 export default function RoomStage({ roomId, token, state, connection, onLeave }: RoomStageProps) {
   const s = state.snapshot!;
   const action = useRoomAction(connection);
-  const [tab, setTab] = useState<Tab | null>(null);
-  const active: Tab = tab ?? (s.stage === 'completed' ? 'results' : 'auction');
+  // A tab picked by hand holds while the stage stays the same; when the auction completes, everyone lands on Results.
+  const [choice, setChoice] = useState<{ tab: Tab; stage: Stage } | null>(null);
+  const active: Tab = choice && choice.stage === s.stage ? choice.tab : s.stage === 'completed' ? 'results' : 'auction';
+  const setTab = (t: Tab) => setChoice({ tab: t, stage: s.stage });
   const conn = connectionLabel(state.phase);
   const stepIndex = STEPS.findIndex((x) => x.stage === s.stage);
 
