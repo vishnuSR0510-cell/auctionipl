@@ -13,6 +13,9 @@ export const ErrorCode = {
   ROOM_NOT_FOUND: 'ROOM_NOT_FOUND',
   ROOM_FULL: 'ROOM_FULL',
   ROOM_NOT_JOINABLE: 'ROOM_NOT_JOINABLE',
+  /** Internal: a freshly generated room id collided with an existing room. The Worker retries with a new id. */
+  ROOM_EXISTS: 'ROOM_EXISTS',
+  NAME_TAKEN: 'NAME_TAKEN',
   INVALID_SESSION: 'INVALID_SESSION',
   NOT_HOST: 'NOT_HOST',
   NOT_ORIGINAL_HOST: 'NOT_ORIGINAL_HOST',
@@ -42,6 +45,9 @@ export const ErrorCode = {
   // Team management
   NOT_YOUR_FRANCHISE: 'NOT_YOUR_FRANCHISE',
   INVALID_PLAYING_XI: 'INVALID_PLAYING_XI',
+
+  /** The message is valid but its feature belongs to a later build stage. */
+  NOT_AVAILABLE: 'NOT_AVAILABLE',
 } as const;
 
 export type ErrorCode = (typeof ErrorCode)[keyof typeof ErrorCode];

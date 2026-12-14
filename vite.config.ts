@@ -5,6 +5,13 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   base: './',
+  // Development only: forward the multiplayer API and its WebSockets to the local Worker (`npm run dev:worker`).
+  // Has no effect on `vite build`.
+  server: {
+    proxy: {
+      '/api': { target: 'http://127.0.0.1:8787', ws: true },
+    },
+  },
   build: {
     chunkSizeWarningLimit: 900,
     rollupOptions: {

@@ -21,6 +21,7 @@ const FranchisesPage = lazy(() => import('./pages/Franchises').then((m) => ({ de
 const FranchiseDetail = lazy(() => import('./pages/Franchises').then((m) => ({ default: m.FranchiseDetail })));
 const RetainedPlayers = lazy(() => import('./pages/RetainedPlayers'));
 const DreamXI = lazy(() => import('./pages/DreamXI'));
+const MultiplayerRoutes = lazy(() => import('./pages/multiplayer/MultiplayerRoutes'));
 
 const Loading = () => <div className="grid min-h-[40vh] place-items-center text-slate-500">Loading…</div>;
 
@@ -32,6 +33,8 @@ export default function App() {
         <Suspense fallback={<Loading />}>
           <Routes>
             <Route path="/present/:kind/:key?" element={<Present />} />
+            {/* Multiplayer mini auction: its own slim layout, loaded only when visited. */}
+            <Route path="/multiplayer/*" element={<MultiplayerRoutes />} />
             <Route element={<Layout />}>
               <Route index element={<Dashboard />} />
               {CATEGORIES.map((c) => <Route key={c.path} path={c.path} element={<PlayersPage category={c} />} />)}

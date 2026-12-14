@@ -1,4 +1,4 @@
-import { Home, Users, Swords, Shuffle, Hand, Zap, RotateCw, Award, CircleDashed, Globe, Star, Layers, IndianRupee, BarChart3, GitCompareArrows, Heart, ClipboardCheck, Target, Shield, UserCheck, Trophy } from 'lucide-react';
+import { Gavel, Home, Users, Swords, Shuffle, Hand, Zap, RotateCw, Award, CircleDashed, Globe, Star, Layers, IndianRupee, BarChart3, GitCompareArrows, Heart, ClipboardCheck, Target, Shield, UserCheck, Trophy } from 'lucide-react';
 import type { Player } from '../types';
 import { players } from '../data/players';
 import { retainedPlayers } from '../data/retentions';
@@ -25,6 +25,7 @@ export const countFor = (c: Category) => players.filter(c.filter).length;
 export interface NavItem { path: string; label: string; icon: typeof Home; count?: number }
 export const NAV_GROUPS: { title: string; items: NavItem[] }[] = [
   { title: 'Overview', items: [{ path: '/', label: 'Dashboard', icon: Home }, { path: '/analytics', label: 'Cricket Analytics', icon: BarChart3 }] },
+  { title: 'Play', items: [{ path: '/multiplayer', label: 'Multiplayer Mini Auction', icon: Gavel }] },
   { title: 'Players', items: CATEGORIES.map((c) => ({ path: c.path, label: c.title, icon: c.icon, count: countFor(c) })) },
   { title: 'Auction', items: [
     { path: '/featured', label: 'Marquee / Featured', icon: Star },

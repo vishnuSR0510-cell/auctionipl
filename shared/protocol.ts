@@ -17,7 +17,8 @@ export const PLAYING_XI_SIZE = 11;
 
 /** Room ids avoid look-alike characters (no 0/O, 1/I/L). */
 export const ROOM_ID_ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
-export const ROOM_ID_LENGTH = 6;
+/** 10 characters from 31 symbols ≈ 8 × 10^14 possible ids (~49 bits), so ids cannot practically be guessed. */
+export const ROOM_ID_LENGTH = 10;
 const ROOM_ID_RE = new RegExp(`^[${ROOM_ID_ALPHABET}]{${ROOM_ID_LENGTH}}$`);
 /** Session token: 32 random bytes, base64url without padding = 43 characters. */
 const TOKEN_RE = /^[A-Za-z0-9_-]{43}$/;
@@ -206,6 +207,14 @@ export interface RoomSnapshot {
   auctionName: string;
   stage: RoomStage;
   datasetVersion: string;
+  /** Epoch ms when the room was created. */
+  createdAt: number;
+  /** Always PARTICIPANTS_PER_ROOM. */
+  capacity: number;
+  /** Seat of the room creator. Never changes. */
+  originalHostSeat: number;
+  /** Seat currently holding host control: the original host while connected, otherwise a temporary host. */
+  hostSeat: number;
   /** Increases by one with every change, so clients can ignore stale snapshots. */
   revision: number;
   participants: ParticipantView[];
@@ -218,11 +227,21 @@ export interface RoomSnapshot {
 }
 
 export type ServerMessage =
-  | { type: 'welcome'; seat: number; isOriginalHost: boolean; protocolVersion: number; datasetVersion: string }
+  | { type: 'welcome'; roomId: string; seat: number; isOriginalHost: boolean; protocolVersion: number; datasetVersion: string }
   | { type: 'snapshot'; snapshot: RoomSnapshot }
   | { type: 'ack'; requestId: string }
   | { type: 'error'; code: ErrorCode; message: string; requestId?: string }
   | { type: 'pong'; serverNow: number };
+
+/** Public room information (GET /api/rooms/:id). Lets the join page check a room before asking for a name. */
+export interface RoomSummary {
+  roomId: string;
+  auctionName: string;
+  stage: RoomStage;
+  seatsTaken: number;
+  capacity: number;
+  joinable: boolean;
+}
 
 export const SERVER_MESSAGE_TYPES = ['welcome', 'snapshot', 'ack', 'error', 'pong'] as const satisfies readonly ServerMessage['type'][];
 
