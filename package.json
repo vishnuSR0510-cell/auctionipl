@@ -13,7 +13,9 @@
     "typecheck:shared": "tsc -p tsconfig.shared.json",
     "test:worker": "vitest run worker",
     "dev:worker": "wrangler dev --local --persist-to .wrangler/dev-state",
-    "typecheck:worker": "wrangler types worker/worker-configuration.d.ts && tsc -p worker/tsconfig.json && tsc -p worker/test/tsconfig.json"
+    "typecheck:worker": "wrangler types worker/worker-configuration.d.ts && tsc -p worker/tsconfig.json && tsc -p worker/test/tsconfig.json",
+    "typecheck:multiplayer": "tsc -p tests/tsconfig.json",
+    "sim:ten": "vitest run --config tools/sim/vitest.config.ts --silent=false --reporter=dot"
   },
   "dependencies": {
     "framer-motion": "^14.14.0",
@@ -30,6 +32,7 @@
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.0",
+    "happy-dom": "^21.0.4",
     "oxlint": "^1.94.0",
     "tailwindcss": "^4.3.5",
     "typescript": "~7.0.2",

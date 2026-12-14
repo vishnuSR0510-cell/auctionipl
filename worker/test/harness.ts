@@ -20,11 +20,12 @@ export interface LocalWorker {
 export const newPersistDir = () => mkdtempSync(join(tmpdir(), 'ipl-auction-test-'));
 export const removeDir = (dir: string) => rmSync(dir, { recursive: true, force: true });
 
-export async function startLocalWorker(persistDir: string): Promise<LocalWorker> {
+/** `port` 0 picks a free port; pass a previous worker's port to restart on the same address (reconnection tests). */
+export async function startLocalWorker(persistDir: string, port = 0): Promise<LocalWorker> {
   const worker = await unstable_startWorker({
     config: 'wrangler.jsonc',
     dev: {
-      server: { hostname: '127.0.0.1', port: 0 },
+      server: { hostname: '127.0.0.1', port },
       inspector: false,
       persist: persistDir,
       logLevel: 'none',
